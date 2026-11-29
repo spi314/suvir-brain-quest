@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Math Sharpen-Up: 50 Noetic-Style Problems - Suvir's Brain Quest</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { font-size: 17px; }
+  body {
+    margin: 0; padding: 0 0 90px 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(160deg, #0f2027 0%, #203a43 40%, #2c5364 100%);
+    min-height: 100vh; color: #fff;
+  }
+  header { padding: 22px 16px 8px; text-align: center; }
+  header h1 { margin: 0; font-size: 1.7rem; letter-spacing: .5px; }
+  header h1 .star { color: #ffd54a; }
+  header p.sub { margin: 6px 0 0; color: #bfe3ff; font-size: .9rem; }
+  .progress-wrap { max-width: 640px; margin: 14px auto 4px; padding: 0 16px; }
+  .progress-bar { background: rgba(255,255,255,.15); border-radius: 999px; height: 14px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; border-radius: 999px;
+    background: linear-gradient(90deg,#42d77d,#a6ff7e); transition: width .5s ease; }
+  .progress-label { font-size: .8rem; color: #cfeeff; margin-top: 5px; text-align: center; }
+
+  nav#tabs { position: sticky; top: 0; z-index: 20; display: flex; gap: 8px;
+    overflow-x: auto; padding: 12px 12px 10px; background: rgba(15,32,39,.92);
+    backdrop-filter: blur(6px); -webkit-overflow-scrolling: touch; }
+  nav#tabs button {
+    flex: 0 0 auto; border: none; border-radius: 14px; padding: 10px 14px;
+    background: rgba(255,255,255,.10); color: #eaf6ff; font-size: .85rem; font-weight: 700;
+    cursor: pointer; line-height: 1.25; min-width: 74px;
+  }
+  nav#tabs button .d { display: block; font-size: .68rem; font-weight: 500; color: #9fd0ea; }
+  nav#tabs button.active { background: linear-gradient(135deg,#ff8a3c,#ff5e62); color: #fff; }
+  nav#tabs button.active .d { color: #ffe9d6; }
+  nav#tabs button.done::after { content: " ✅"; }
+
+  main { max-width: 640px; margin: 0 auto; padding: 14px 14px 0; }
+  .day { display: none; animation: pop .25s ease; }
+  .day.active { display: block; }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px);} to { opacity: 1; transform: none; } }
+
+  .day-title { font-size: 1.35rem; margin: 4px 2px 2px; }
+  .day-date { color: #9fd0ea; font-size: .85rem; margin: 0 2px 14px; }
+
+  .card { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+  .card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+  .card h3 .emoji { margin-right: 6px; }
+  .card p, .card li { color: #e8f4ff; font-size: .95rem; line-height: 1.5; }
+  .card ul { margin: 8px 0 0; padding-left: 20px; }
+
+  a.link-btn { display: block; text-align: center; text-decoration: none; font-weight: 800;
+    background: linear-gradient(135deg,#3aa0ff,#2f6bff); color: #fff; border-radius: 14px;
+    padding: 13px 14px; margin: 8px 0; font-size: .95rem; }
+  a.link-btn.alt { background: linear-gradient(135deg,#8a5cf6,#c05cff); }
+
+  .quiz-q { margin-bottom: 16px; }
+  .quiz-q .q { font-weight: 700; margin-bottom: 8px; color:#fff; }
+  .opt { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 12px 14px;
+    border-radius: 12px; border: 2px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06);
+    color: #fff; font-size: .95rem; cursor: pointer; }
+  .opt.correct { background: rgba(66,215,125,.25); border-color: #42d77d; }
+  .opt.wrong { background: rgba(255,90,90,.20); border-color: #ff7a7a; }
+  .opt:disabled { cursor: default; opacity: .9; }
+  .quiz-score { text-align: center; font-weight: 800; font-size: 1.05rem; color: #a6ff7e; margin: 6px 0 0; }
+
+  .big-btn { display: block; width: 100%; border: none; border-radius: 16px; padding: 15px;
+    font-size: 1.05rem; font-weight: 900; cursor: pointer; color: #07321a;
+    background: linear-gradient(135deg,#42d77d,#a6ff7e); margin: 4px 0 20px; }
+  .big-btn:disabled { background: rgba(255,255,255,.15); color: #9fd0ea; }
+
+  #mathFab { position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 30;
+    max-width: 640px; margin: 0 auto; }
+  #mathFab button { width: 100%; border: none; border-radius: 18px; padding: 16px;
+    font-size: 1.05rem; font-weight: 900; color: #2a1500; cursor: pointer;
+    background: linear-gradient(135deg,#ffd54a,#ff9a3c); box-shadow: 0 6px 20px rgba(0,0,0,.45); }
+
+  #mathModal { position: fixed; inset: 0; z-index: 40; display: none;
+    background: rgba(6,15,20,.96); overflow-y: auto; padding: 20px 16px 40px; }
+  #mathModal.open { display: block; }
+  #mathModal .inner { max-width: 640px; margin: 0 auto; }
+  #mathModal h2 { margin: 6px 0 2px; }
+  #mathModal .close { float: right; background: none; border: none; color: #9fd0ea; font-size: 1.6rem; cursor: pointer; }
+  .row { display: flex; gap: 10px; }
+  .row button { flex: 1; border: none; border-radius: 12px; padding: 13px; font-size: 1rem;
+    font-weight: 800; cursor: pointer; background: rgba(255,255,255,.12); color: #fff; }
+  .row button.go { background: linear-gradient(135deg,#42d77d,#a6ff7e); color: #07321a; }
+  .seg { display: flex; gap: 8px; margin: 14px 0 8px; }
+  .seg button { flex: 1; border-radius: 10px; border: 2px solid rgba(255,255,255,.2); padding: 9px;
+    background: transparent; color: #cfeeff; font-weight: 700; cursor: pointer; }
+  .seg button.on { background: rgba(58,160,255,.35); border-color: #3aa0ff; color: #fff; }
+  .math-q { font-size: 2.2rem; font-weight: 900; text-align: center; margin: 14px 0 4px; }
+  .math-fb { text-align: center; min-height: 1.6em; font-weight: 800; font-size: 1.1rem; }
+  .math-fb.good { color: #42d77d; } .math-fb.bad { color: #ff8a8a; }
+  .math-score { text-align: center; color: #cfeeff; margin-bottom: 8px; }
+  .math-entry { display: flex; gap: 8px; justify-content: center; margin: 12px 0 4px; }
+  .math-entry input { font-size: 1.6rem; font-weight: 800; width: 170px; text-align: center;
+    border-radius: 12px; border: 2px solid rgba(255,255,255,.25); background: rgba(255,255,255,.1);
+    color: #fff; padding: 10px; outline: none; }
+  .math-entry input:focus { border-color: #3aa0ff; }
+  .math-entry .go { padding: 10px 18px; }
+  .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .keypad button { border: none; border-radius: 12px; padding: 16px 0; font-size: 1.3rem;
+    font-weight: 900; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; }
+  .keypad button.enter { background: linear-gradient(135deg,#42d77d,#a6ff7e); color: #07321a; }
+  .keypad button.del { background: rgba(255,120,120,.25); }
+  .math-answer { text-align: center; font-size: 1.6rem; min-height: 2rem; color: #ffd54a; font-weight: 900; }
+
+  .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 60; display: none;
+    align-items: center; justify-content: center; font-size: 4rem;
+    background: rgba(0,0,0,.35); }
+  .confetti.show { display: flex; animation: pop .3s ease; }
+  footer { text-align: center; color: #6d97ad; font-size: .75rem; padding: 18px 14px 6px; }
+
+  .daily-math .problem { padding:12px; margin:10px 0; border-left:4px solid #ffd54a; background:#ffffff0b; border-radius:10px; }
+  .daily-math label { display:block; font-weight:700; margin:5px 0; }
+  .daily-math input,.daily-math textarea { width:100%; margin:5px 0; padding:10px; background:#fff; color:#142536; border:0; border-radius:8px; font:inherit; }
+  .daily-math textarea { min-height:64px; resize:vertical; }
+  .daily-math .choices label { padding:7px; font-weight:500; }
+  .daily-math .choices input { width:auto; margin-right:7px; }
+  .daily-math .checkMath { width:100%; padding:12px; background:#ffd54a; color:#142536; border:0; border-radius:10px; font-weight:800; }
+  .daily-math .answerKey { display:none; line-height:1.5; color:#d5ffc4; margin-top:10px; }
+  .daily-math .checkOne {padding:9px 12px;border:0;border-radius:8px;background:#ffd54a;color:#142536;font:inherit;font-weight:700;margin-top:6px;}
+  .daily-math .mathResult {margin:10px 0 0;font-weight:700;}
+  .daily-math .mathCorrect {border-left-color:#42d77d;}
+  .daily-math .mathCorrect .mathResult {color:#a6ff7e;}
+  .daily-math .mathIncorrect {border-left-color:#ff8a8a;}
+  .daily-math .mathIncorrect .mathResult {color:#ffb8b8;}
+  .daily-math .optionalWork {margin-top:8px;}
+  .links-card a { color:#ffd54a; font-weight:700; }
+
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="star">⭐</span> Suvir's Brain Quest <span class="star">⭐</span></h1>
+  <p class="sub">Post-vacation Math Sharpen-Up · 50 original Noetic-style problems</p>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">0 of 50 correct</div>
+</div>
+
+<main id="root">
+  <section class="card"><h3><span class="emoji">📋</span>How it works</h3>
+  <p>Welcome back from vacation! 50 brand-new problems to sharpen every math skill: number sense &amp; place value, multiplying &amp; dividing, word problems, time, money &amp; measurement, and fractions, patterns &amp; logic - 10 per card. Type your answer, then tap <b>Check answer</b> beside it, or <b>Check all answers</b> at the bottom. Feedback appears right under each problem, with the correct answer if you miss. Problems marked 🚀 are extra stretchy - work them out on paper. Your work saves on this device.</p>
+  <p style="color:#9fd0ea;font-size:.82rem;">These are original practice problems written in the style of the Noetic Learning Math Contest - they are not official Noetic material.</p></section>
+</main>
+
+<div class="confetti" id="confetti">🎉 ⭐ 🎉</div>
+<footer>Made for Suvir with ❤️ · Nov 29, 2026</footer>
+
+<script>
+var SECTIONS = [
+  {
+    "emoji": "🔢",
+    "name": "Number Sense & Place Value",
+    "problems": [
+      {
+        "q": "What is 3,050 + 2,400?",
+        "answer": "5450"
+      },
+      {
+        "q": "How many tens are there in 3,400? (Hint: 3,400 = ___ × 10)",
+        "answer": "340"
+      },
+      {
+        "q": "Counting by 250s: 1,250, 1,500, 1,750, ___. What comes next?",
+        "answer": "2000"
+      },
+      {
+        "q": "What number is 10 times 438?",
+        "answer": "4380"
+      },
+      {
+        "q": "Using the digits 3, 0, 8, and 5 exactly once each, what is the SMALLEST 4-digit number you can make?",
+        "answer": "3058"
+      },
+      {
+        "q": "What number is 6 thousands and 14 tens? Write it in digits.",
+        "answer": "6140"
+      },
+      {
+        "q": "What number is exactly halfway between 400 and 900?",
+        "answer": "650"
+      },
+      {
+        "q": "Round 4,651 to the nearest hundred. Round 4,651 to the nearest ten. Now ADD those two rounded numbers.",
+        "answer": "9350"
+      },
+      {
+        "q": "How many whole numbers round to 500 when rounded to the nearest hundred? (Count every whole number from the smallest to the largest that rounds to 500.)",
+        "answer": "100"
+      },
+      {
+        "q": "🚀 A 3-digit number has a hundreds digit that is 3 more than its tens digit, and a tens digit that is 2 more than its ones digit. Its digits add to 16. What is the number?",
+        "answer": "853"
+      }
+    ]
+  },
+  {
+    "emoji": "✖️",
+    "name": "Multiplication & Division",
+    "problems": [
+      {
+        "q": "What is 80 × 5?",
+        "answer": "400"
+      },
+      {
+        "q": "Split it to solve it: 46 × 5 = (40 × 5) + (6 × 5). What is 46 × 5?",
+        "answer": "230"
+      },
+      {
+        "q": "Each crate holds 24 apples. How many apples are in 9 crates?",
+        "answer": "216"
+      },
+      {
+        "q": "What is 96 ÷ 8?",
+        "answer": "12"
+      },
+      {
+        "q": "Room A has 8 rows of 12 chairs. Room B has 9 rows of 11 chairs. How many MORE chairs does the bigger room have?",
+        "answer": "3"
+      },
+      {
+        "q": "96 cookies are packed equally into boxes of 8. Then 3 whole boxes are given away. How many cookies are left?",
+        "answer": "72"
+      },
+      {
+        "q": "Stickers come in sheets of 10. Suvir needs 74 stickers. How many sheets must he buy to have enough?",
+        "answer": "8"
+      },
+      {
+        "q": "When a number is multiplied by 6, the result is 15 more than 81. What is the number?",
+        "answer": "16"
+      },
+      {
+        "q": "The product of two whole numbers is 36 and their sum is 13. What is the LARGER number?",
+        "answer": "9"
+      },
+      {
+        "q": "🚀 The product of two numbers is 128. One number is twice the other. What is the SMALLER number?",
+        "answer": "8"
+      }
+    ]
+  },
+  {
+    "emoji": "🧩",
+    "name": "Word Problem Workout",
+    "problems": [
+      {
+        "q": "Suvir reads 17 pages on Saturday and 24 pages on Sunday. His book has 90 pages. How many pages are left to read?",
+        "answer": "49"
+      },
+      {
+        "q": "Three friends share 84 marbles equally. Then one friend gives away 5 of his marbles. How many marbles does that friend have now?",
+        "answer": "23"
+      },
+      {
+        "q": "6 juice boxes cost $18. At the same price per box, how much do 10 juice boxes cost? Type just the number of dollars.",
+        "answer": "30"
+      },
+      {
+        "q": "A farmer collects 245 eggs on Monday and 187 eggs on Tuesday. He packs them into cartons of 12. How many FULL cartons does he pack?",
+        "answer": "36"
+      },
+      {
+        "q": "Maya is saving for a $60 game. She already has $24 and saves $9 each week. In how many weeks can she buy the game?",
+        "answer": "4"
+      },
+      {
+        "q": "A number machine's rule is: multiply by 3, then add 2. When a number goes IN, 26 comes OUT. What number went IN?",
+        "answer": "8"
+      },
+      {
+        "q": "Grandpa is 63 years old, exactly 7 times as old as Suvir. In how many years will Suvir turn 12?",
+        "answer": "3"
+      },
+      {
+        "q": "A class of 24 students splits into teams of 4. Each team needs 3 cones. How many cones are needed in all?",
+        "answer": "18"
+      },
+      {
+        "q": "For every 4 books Suvir reads, he earns a sticker. He wants 9 stickers and has already read 20 books. How many MORE books must he read?",
+        "answer": "16"
+      },
+      {
+        "q": "🚀 A two-digit number is exactly 3 times the sum of its digits. Its ones digit is 5 more than its tens digit. What is the number?",
+        "answer": "27"
+      }
+    ]
+  },
+  {
+    "emoji": "⏰",
+    "name": "Time, Money & Measurement",
+    "problems": [
+      {
+        "q": "How many minutes are in 3 hours 15 minutes?",
+        "answer": "195"
+      },
+      {
+        "q": "Dinner is at 6:15. The pasta takes 50 minutes to cook. What time should Suvir start cooking? Type h:mm, like 5:05.",
+        "answer": "5:25"
+      },
+      {
+        "q": "A movie is 1 hour 50 minutes long and ends at 9:00. What time did it start? Type h:mm.",
+        "answer": "7:10"
+      },
+      {
+        "q": "A snack costs 65¢. Suvir pays with 3 quarters (each worth 25¢). How many cents of change does he get?",
+        "answer": "10"
+      },
+      {
+        "q": "Suvir has $5.00. He buys a juice for $2.00 and a muffin for $1.50. How much money is left? Type it like 2.50.",
+        "answer": "1.50"
+      },
+      {
+        "q": "A garden is 3 meters long and 150 cm wide. What is its perimeter in CENTIMETERS?",
+        "answer": "900"
+      },
+      {
+        "q": "Rectangle A is 9 cm by 4 cm. Rectangle B is 6 cm by 6 cm. Their areas are EQUAL. Which rectangle has the greater PERIMETER? Type A or B.",
+        "answer": "A"
+      },
+      {
+        "q": "Piano practice takes 30 minutes, homework takes 45 minutes, and reading takes 20 minutes. Suvir starts at 4:30 and does all three back to back. What time does he finish? Type h:mm.",
+        "answer": "6:05"
+      },
+      {
+        "q": "A jug holds 3 liters of water. Suvir pours out 6 full glasses of 400 mL each. How many milliliters are left in the jug?",
+        "answer": "600"
+      },
+      {
+        "q": "🚀 On a road trip, the family drives 2 hours 40 minutes before lunch and 1 hour 50 minutes after lunch. Their goal is 6 hours of driving today. How many MORE minutes must they drive?",
+        "answer": "90"
+      }
+    ]
+  },
+  {
+    "emoji": "🧠",
+    "name": "Fractions, Patterns & Logic",
+    "problems": [
+      {
+        "q": "Half of the 12 cupcakes are chocolate. Half of the chocolate cupcakes have sprinkles. How many cupcakes have sprinkles?",
+        "answer": "3"
+      },
+      {
+        "q": "Which fraction is GREATER, 3/4 or 5/6? Type the greater fraction, like 3/4.",
+        "answer": "5/6"
+      },
+      {
+        "q": "Continue the pattern: 5, 9, 14, 20, 27, ___",
+        "answer": "35"
+      },
+      {
+        "q": "Continue the pattern: 4, 8, 6, 12, 10, 20, 18, ___",
+        "answer": "36"
+      },
+      {
+        "q": "Ana, Bo, and Cy each have a different pet: a cat, a dog, or a fish. Ana is allergic to fur. Bo walks his pet every day. Who has the fish? Type just the name.",
+        "answer": "Ana"
+      },
+      {
+        "q": "How many different two-digit numbers can be made from the digits 4, 0, and 9, using each digit at most once per number? (Remember: a two-digit number cannot start with 0.)",
+        "answer": "4"
+      },
+      {
+        "q": "A bag has 3 red marbles and 7 blue marbles. How many RED marbles must be ADDED so that red and blue are equally likely to be picked?",
+        "answer": "4"
+      },
+      {
+        "q": "Without adding them all the way, decide: is 15 + 27 + 34 even or odd? Type even or odd.",
+        "answer": "even"
+      },
+      {
+        "q": "The sum of three consecutive numbers is 36. What is the LARGEST of the three numbers?",
+        "answer": "13"
+      },
+      {
+        "q": "🚀 A number is a multiple of BOTH 6 and 8, and it is between 40 and 60. What is the number?",
+        "answer": "48"
+      }
+    ]
+  }
+];
+var LS = "suvir-brain-quest-noetic-sharpen-50-v1";
+var state = { work: {}, feedback: {} };
+try { var s = localStorage.getItem(LS); if (s) state = JSON.parse(s); } catch (e) {}
+function save() { try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {} }
+
+var PROBLEMS = [];
+SECTIONS.forEach(function (sec, si) {
+  sec.problems.forEach(function (p, pi) { PROBLEMS.push({ sec: si, q: p.q, answer: p.answer }); });
+});
+
+// Same answer matcher as the weekly Brain Quest pages.
+function mathTokens(value) {
+  var text=String(value).toLowerCase().replace(/(\d),(?=\d{3}(?:\D|$))/g,'$1');
+  return {numbers:(text.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number), words:(text.match(/[a-z]+/g)||[])};
+}
+function mathAnswerMatches(value,expected){
+  var got=mathTokens(value),want=mathTokens(expected);
+  var allowed=['cm','m','mm','l','ml','dollar','dollars','cent','cents','book','books','card','cards','tree','trees','word','words','straw','straws','sheet','sheets','page','pages','leaf','leaves','bus','buses','seat','seats','bookmark','bookmarks','minute','minutes','hour','hours','meter','meters','liter','liters','glass','glasses','picture','pictures','cone','cones','and','budget','remains','remain','left','empty','larger','by','is','the','answer'];
+  if(got.words.some(function(w){return allowed.indexOf(w)<0&&want.words.indexOf(w)<0;}))return false;
+  if(String(expected).indexOf('+')>=0){got.numbers.sort(function(a,b){return a-b;});want.numbers.sort(function(a,b){return a-b;});}
+  return got.numbers.length===want.numbers.length&&got.numbers.every(function(n,i){return n===want.numbers[i];});
+}
+
+var root = document.getElementById("root");
+SECTIONS.forEach(function (sec, si) {
+  var card = document.createElement("section");
+  card.className = "card";
+  card.innerHTML = '<h3><span class="emoji">' + sec.emoji + '</span>' + sec.name + '</h3><div class="daily-math" data-sec="' + si + '"></div>';
+  root.appendChild(card);
+});
+
+var checkAllBtn = document.createElement("button");
+checkAllBtn.className = "big-btn";
+checkAllBtn.id = "checkAll";
+checkAllBtn.textContent = "Check all answers ✅";
+root.appendChild(checkAllBtn);
+
+var champion = document.createElement("section");
+champion.className = "card";
+champion.id = "championCard";
+champion.style.display = "none";
+champion.innerHTML = '<h3><span class="emoji">🏆</span>MATH CHAMPION!</h3><p>All 50 correct - amazing work, Suvir! ⭐</p></section>';
+root.appendChild(champion);
+
+var links = document.createElement("section");
+links.className = "card links-card";
+links.innerHTML = '<h3><span class="emoji">🏠</span>More quests</h3><p><a href="index.html">Brain Quest home</a> · <a href="week-nov23-24.html">This week</a> · <a href="noetic/index.html">Noetic practice tests</a> · <a href="extra-practice.html">Word Problem Gym</a></p>';
+root.appendChild(links);
+
+function answerAt(row) { var inp = row.querySelector('input'); return inp ? inp.value.trim() : ''; }
+
+function checkRow(gi) {
+  var row = document.querySelector('.problem[data-gi="' + gi + '"]');
+  var result = row.querySelector('.mathResult');
+  var value = answerAt(row);
+  result.hidden = false;
+  row.classList.remove('mathCorrect', 'mathIncorrect');
+  if (!value) { result.textContent = 'Enter an answer, then check it here.'; return; }
+  var correct = mathAnswerMatches(value, PROBLEMS[gi].answer);
+  row.classList.add(correct ? 'mathCorrect' : 'mathIncorrect');
+  result.textContent = correct ? '✓ Correct!' : '✗ Not quite. Correct answer: ' + PROBLEMS[gi].answer + '. You can edit and check again.';
+  state.feedback[gi] = true;
+  summary(); save();
+}
+
+function summary() {
+  var correct = 0, checked = 0, answered = 0;
+  PROBLEMS.forEach(function (p, gi) {
+    var row = document.querySelector('.problem[data-gi="' + gi + '"]');
+    if (answerAt(row)) answered++;
+    if (state.feedback[gi] && !row.querySelector('.mathResult').hidden) {
+      checked++;
+      if (row.classList.contains('mathCorrect')) correct++;
+    }
+  });
+  document.getElementById('progressFill').style.width = (correct / PROBLEMS.length * 100) + '%';
+  document.getElementById('progressLabel').textContent = correct + ' of ' + PROBLEMS.length + ' correct';
+  if (correct === PROBLEMS.length) {
+    champion.style.display = 'block';
+    var c = document.getElementById('confetti');
+    c.classList.add('show');
+    setTimeout(function () { c.classList.remove('show'); }, 1400);
+  } else {
+    champion.style.display = 'none';
+  }
+}
+
+PROBLEMS.forEach(function (p, gi) {
+  var box = document.querySelector('.daily-math[data-sec="' + p.sec + '"]');
+  var row = document.createElement('div');
+  row.className = 'problem';
+  row.setAttribute('data-gi', gi);
+  var n = gi + 1;
+  row.innerHTML = '<label for="math-' + gi + '">' + n + '. ' + p.q + '</label>' +
+    '<input id="math-' + gi + '" aria-label="Answer for problem ' + n + '" placeholder="Your answer (units optional)" autocomplete="off">' +
+    '<button type="button" class="checkOne">Check answer</button>' +
+    '<p class="mathResult" role="status" aria-live="polite" hidden></p>';
+  box.appendChild(row);
+  var old = state.work[gi] || {};
+  var inp = row.querySelector('input');
+  inp.value = old.answer || '';
+  row.querySelector('.checkOne').addEventListener('click', function () { checkRow(gi); });
+  row.addEventListener('input', function () {
+    row.querySelector('.mathResult').hidden = true;
+    row.classList.remove('mathCorrect', 'mathIncorrect');
+    delete state.feedback[gi];
+    summary(); save();
+  });
+  inp.addEventListener('input', function () {
+    state.work[gi] = { answer: inp.value };
+    save();
+  });
+});
+
+checkAllBtn.addEventListener('click', function () {
+  PROBLEMS.forEach(function (p, gi) { checkRow(gi); });
+});
+
+// Restore prior checked state
+PROBLEMS.forEach(function (p, gi) {
+  if (state.feedback[gi]) checkRow(gi);
+});
+summary();
+</script>
+</body>
+</html>
