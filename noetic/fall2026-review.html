@@ -16,7 +16,8 @@ main{max-width:760px;margin:0 auto;padding:0 12px 40px;}
 .card h3{margin:0 0 8px;font-size:1.05rem;}
 .card p,.card li{color:#e8f4ff;font-size:.95rem;line-height:1.5;}
 .card ul{margin:8px 0 0;padding-left:20px;}
-.coach{font-size:.88rem;color:#bfe3ff;background:rgba(255,213,74,.08);border-left:4px solid #ffd54a;border-radius:0 10px 10px 0;padding:10px 12px;margin:4px 0 10px;}
+.coach{display:none;}
+.coach.show{display:block;font-size:.88rem;color:#bfe3ff;background:rgba(255,213,74,.08);border-left:4px solid #ffd54a;border-radius:0 10px 10px 0;padding:10px 12px;margin:4px 0 10px;}
 .problem{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-left:4px solid #ffd54a;border-radius:14px;padding:14px;margin:12px 0;}
 .problem.correct{border-left-color:#42d77d;}
 .problem.wrong{border-left-color:#ff8a8a;}
@@ -47,7 +48,7 @@ footer{text-align:center;color:#bfe3ff;font-size:.85rem;padding:10px 0 26px;}
 </div>
 <main id="root">
 <section class="card"><h3>📋 How to use this page</h3>
-<p>These are the 8 problems Suvir missed on the Fall 2026 Noetic contest, restated in our own words with the same math. The misses are grouped by what went wrong, so each group starts with a coach's note. Type an answer and tap <b>Check answer</b> - feedback appears right under the problem. Stuck or reviewing together? Tap <b>Show walkthrough</b> for the step-by-step solve. Work saves on this device.</p></section>
+<p>These are the 8 problems Suvir missed on the Fall 2026 Noetic contest, restated in our own words with the same math. The misses are grouped by what went wrong, so each group has a coach's note that appears after Suvir tries a problem in it. Type an answer and tap <b>Check answer</b> - feedback appears right under the problem. Stuck or reviewing together? Tap <b>Show walkthrough</b> for the step-by-step solve. Work saves on this device.</p></section>
 </main>
 <footer>Suvir Brain Quest</footer>
 <script>
@@ -130,8 +131,9 @@ var GROUPS = [
   }
 ];
 var LS = "suvir-noetic-fall2026-review-v1";
-var state = { work: {}, feedback: {} };
+var state = { work: {}, feedback: {}, attempted: {} };
 try { var s = localStorage.getItem(LS); if (s) state = JSON.parse(s); } catch (e) {}
+if (!state.attempted) state.attempted = {};
 function save() { try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {} }
 
 var PROBLEMS = [];
@@ -154,7 +156,7 @@ var root = document.getElementById("root");
 GROUPS.forEach(function (g, gi) {
   var card = document.createElement("section");
   card.className = "card";
-  card.innerHTML = '<h3>' + g.emoji + ' ' + g.name + '</h3><p class="coach">' + g.coach + '</p><div data-group="' + gi + '"></div>';
+  card.innerHTML = '<h3>' + g.emoji + ' ' + g.name + '</h3><p class="coach" data-coach="' + gi + '">' + g.coach + '</p><div data-group="' + gi + '"></div>';
   root.appendChild(card);
 });
 
@@ -177,6 +179,7 @@ function checkRow(gi) {
   row.classList.add(correct ? 'correct' : 'wrong');
   result.textContent = correct ? '✓ Correct!' : '✗ Not quite. Correct answer: ' + PROBLEMS[gi].answer + '. Try the walkthrough, then edit and check again.';
   state.feedback[gi] = true;
+  state.attempted[gi] = true;
   summary(); save();
 }
 
@@ -189,6 +192,11 @@ function summary() {
   document.getElementById('progressFill').style.width = (correct / PROBLEMS.length * 100) + '%';
   document.getElementById('progressLabel').textContent = correct + ' of ' + PROBLEMS.length + ' correct';
   document.getElementById('champion').parentNode.style.display = correct === PROBLEMS.length ? 'block' : 'none';
+  document.querySelectorAll('.coach').forEach(function (c) {
+    var ggi = c.getAttribute('data-coach');
+    var any = PROBLEMS.some(function (p, pi) { return String(p.group) === ggi && state.attempted[pi]; });
+    c.classList.toggle('show', any);
+  });
 }
 
 PROBLEMS.forEach(function (p, gi) {
