@@ -28,61 +28,33 @@ footer{text-align:center;color:#bfe3ff;font-size:.85rem;padding:10px 0 26px;}
 <p class="sub">Pick a section to start!</p></header>
 <main>
 
-<a class="tile" href="math-mix-nov14.html">
-  <div class="row"><div class="emoji">⚡</div>
-  <div><h2>Math Quest: Review Mix</h2>
-  <p>20 fresh problems - rounding, adding &amp; subtracting, fractions, and measuring. Type your answers, check them right on the page, and your work saves as you go.</p>
-  <span class="tag">NOV 14 MATH MIX</span></div></div>
-</a>
-
-<a class="tile" href="week-nov23-24.html">
-  <div class="row"><div class="emoji">📅</div><div><h2>This week: Nov 23-24</h2><p>Two-day school week: favorite-month stories, inference, tree science, 10 math challenges and 30 mixed facts per day.</p><span class="tag">WEEKLY ADVENTURE</span><span class="status" id="weekStatus"></span></div></div>
-</a>
-
-<a class="tile" href="week-nov16-20-set2.html">
-  <div class="row"><div class="emoji">🧮</div><div><h2>Nov 16-20: Math Set 2</h2><p>50 brand-new problems - five fresh days of place value, adding &amp; subtracting, multiplying &amp; dividing, time &amp; measurement, and data &amp; logic. Type and check right on the page; work saves on this device.</p><span class="tag">NEW &middot; SET 2</span><span class="status" id="set2Status"></span></div></div>
-</a>
-
-
-<a class="tile" href="noetic-sharpen-50.html">
-  <div class="row"><div class="emoji">🎯</div><div><h2>Math Sharpen-Up: 50 Noetic-Style</h2><p>Post-vacation skill sharpening - 50 original problems in the style of the Noetic contest: number sense, multiplying &amp; dividing, word problems, time, money &amp; measurement, and fractions &amp; logic. Type and check right on the page; work saves on this device.</p><span class="tag">NEW &middot; 50 PROBLEMS</span><span class="status" id="sharpenStatus"></span></div></div>
-</a>
-
 <a class="tile" href="noetic/index.html">
   <div class="row"><div class="emoji">🏆</div>
   <div><h2>Noetic Contest Practice</h2>
   <p>Original practice tests, 20 problems each. Print a test, solve it on paper, then enter answers here to check them. Optional 45-minute timer. Keep practicing any time.</p>
-  <span class="tag green">PRINTABLE TESTS</span>
-  <span class="status" id="noeticStatus"></span></div></div>
+  <span class="tag green">PRINTABLE TESTS</span><span class="status" id="noeticStatus"></span></div></div>
 </a>
 
 <a class="tile" href="extra-practice.html">
   <div class="row"><div class="emoji">⚡</div>
   <div><h2>Extra Math Practice</h2>
   <p>Word Problem Gym - 20 more two-step word problems with hints when you want them. No timer, just practice.</p>
-  <span class="tag">WORD PROBLEMS</span>
-  <span class="status" id="gymStatus"></span></div></div>
+  <span class="tag">WORD PROBLEMS</span><span class="status" id="gymStatus"></span></div></div>
 </a>
 
-<section class="card"><h3><span class="emoji">📚</span>Earlier weeks</h3>
-<p><a href="week-nov16-20.html">Week of Nov 16-20</a> · <a href="week-nov2-6.html">Week of Nov 2-6</a> · <a href="weekend-oct31-nov1.html">Weekend Sprint - Oct 31-Nov 1</a> · <a href="week-oct26-30.html">Week of Oct 26-30</a> · <a href="weekend-oct24-25.html">Weekend Sprint - Oct 24-25</a> · <a href="week-oct19-23.html">Week of Oct 19-23</a> · <a href="enrichment-grade3.html">Grade 3 Enrichment</a></p></section>
-
+<a class="tile" href="archive.html">
+  <div class="row"><div class="emoji">📚</div>
+  <div><h2>Archive: Past Weeks &amp; Practice Sets</h2>
+  <p>Every weekly adventure, weekend sprint, and practice set - including the new Math Sharpen-Up 50 and Nov 16-20 Set 2. Nothing deleted; everything still works.</p>
+  <span class="tag">ALL PAST QUESTS</span></div></div>
+</a>
 </main>
 <footer>Made for Suvir with ❤️ · Nov 2026</footer>
 <script>
 try{
-  var w=JSON.parse(localStorage.getItem('suvir-brain-quest-week-nov23-24-v1')||'null');
-  if(w&&w.done){var n=Object.keys(w.done).filter(function(k){return w.done[k];}).length;
-    if(n>0)document.getElementById('weekStatus').textContent=n+' of 2 days done';}
   var bests=[];
   for(var i=1;i<=10;i++){var b=localStorage.getItem('suvir-noetic-test-'+i+'-v1:best');if(b)bests.push('Test '+i+': '+b+'/20');}
   if(bests.length)document.getElementById('noeticStatus').textContent='Best so far - '+bests.join(' · ');
-  var s2=JSON.parse(localStorage.getItem('suvir-brain-quest-week-nov16-20-set2-v1')||'null');
-  if(s2&&s2.work){var s2n=Object.keys(s2.work).filter(function(k){return s2.work[k]&&String(s2.work[k].answer||'').trim()!=='';}).length;
-    if(s2n>0)document.getElementById('set2Status').textContent=s2n+' of 50 answered';}
-  var sh=JSON.parse(localStorage.getItem('suvir-brain-quest-noetic-sharpen-50-v1')||'null');
-  if(sh&&sh.work){var shn=Object.keys(sh.work).filter(function(k){return sh.work[k]&&String(sh.work[k].answer||'').trim()!=='';}).length;
-    if(shn>0)document.getElementById('sharpenStatus').textContent=shn+' of 50 answered';}
   var g=JSON.parse(localStorage.getItem('suvir-word-gym-v1')||'null');
   if(g&&g.answers){var ga=Object.keys(g.answers).filter(function(k){return String(g.answers[k]).trim()!=='';}).length;
     if(ga>0)document.getElementById('gymStatus').textContent=ga+' of 20 answered';}
