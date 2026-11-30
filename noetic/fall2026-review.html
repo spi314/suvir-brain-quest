@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fall 2026 Noetic Review - Suvir Brain Quest</title>
+<style>
+:root{color-scheme:dark;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:Verdana,'Segoe UI',Arial,sans-serif;background:linear-gradient(160deg,#0d2b45,#123a5c 55%,#0b2036);color:#eef7ff;min-height:100vh;}
+header{padding:18px 16px 8px;text-align:center;}
+header h1{margin:0 0 4px;font-size:1.7rem;color:#ffd54a;}
+header p{margin:4px 0;color:#cfe8ff;}
+a{color:#ffd54a;}
+nav.top{padding:0 16px 10px;text-align:center;font-size:.95rem;}
+nav.top a{margin:0 10px;}
+main{max-width:760px;margin:0 auto;padding:0 12px 40px;}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px;margin:12px 0;}
+.card h3{margin:0 0 8px;font-size:1.05rem;}
+.card p,.card li{color:#e8f4ff;font-size:.95rem;line-height:1.5;}
+.card ul{margin:8px 0 0;padding-left:20px;}
+.coach{font-size:.88rem;color:#bfe3ff;background:rgba(255,213,74,.08);border-left:4px solid #ffd54a;border-radius:0 10px 10px 0;padding:10px 12px;margin:4px 0 10px;}
+.problem{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-left:4px solid #ffd54a;border-radius:14px;padding:14px;margin:12px 0;}
+.problem.correct{border-left-color:#42d77d;}
+.problem.wrong{border-left-color:#ff8a8a;}
+.problem .qline{font-size:1rem;line-height:1.55;color:#eef7ff;}
+.problem .qnum{display:inline-block;background:#ffd54a;color:#142536;font-weight:800;border-radius:8px;padding:2px 9px;margin-right:8px;}
+.problem input{width:100%;max-width:280px;min-height:48px;padding:12px;font:inherit;font-size:1.05rem;border:2px solid #b6d1df;border-radius:10px;background:#fff;color:#142536;margin:10px 8px 0 0;}
+.problem .feedback{margin:10px 0 0;font-weight:700;}
+.problem.correct .feedback{color:#a6ff7e;}
+.problem.wrong .feedback{color:#ffb8b8;}
+button{min-height:44px;padding:11px 18px;border:0;border-radius:10px;font:inherit;font-weight:800;background:#ffd54a;color:#142536;cursor:pointer;}
+details.walk{margin-top:10px;background:rgba(255,255,255,.05);border:1px dashed rgba(255,213,74,.45);border-radius:10px;padding:10px 12px;}
+details.walk summary{cursor:pointer;font-weight:800;color:#ffd54a;font-size:.92rem;}
+details.walk .steps{margin-top:8px;font-size:.92rem;line-height:1.6;color:#e8f4ff;}
+.progress-wrap{max-width:760px;margin:10px auto 0;padding:0 12px;}
+.progress-bar{background:rgba(255,255,255,.15);border-radius:999px;height:14px;overflow:hidden;}
+.progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#42d77d,#a6ff7e);transition:width .5s ease;}
+.progress-label{font-size:.85rem;color:#cfeeff;margin-top:5px;text-align:center;}
+#champion{display:none;text-align:center;font-size:1.15rem;font-weight:800;color:#a6ff7e;}
+footer{text-align:center;color:#bfe3ff;font-size:.85rem;padding:10px 0 26px;}
+@media(max-width:420px){html{font-size:16px;}header h1{font-size:1.4rem;}main{padding:0 10px 30px;}}
+</style></head><body>
+<header><h1>🔎 Fall 2026 Noetic Review</h1>
+<p>The 8 problems Suvir missed on the real contest - review them together, then try again.</p></header>
+<nav class="top"><a href="index.html">🏆 Noetic practice home</a><a href="../index.html">🏠 Brain Quest home</a></nav>
+<div class="progress-wrap">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">0 of 8 correct</div>
+</div>
+<main id="root">
+<section class="card"><h3>📋 How to use this page</h3>
+<p>These are the 8 problems Suvir missed on the Fall 2026 Noetic contest, restated in our own words with the same math. The misses are grouped by what went wrong, so each group starts with a coach's note. Type an answer and tap <b>Check answer</b> - feedback appears right under the problem. Stuck or reviewing together? Tap <b>Show walkthrough</b> for the step-by-step solve. Work saves on this device.</p></section>
+</main>
+<footer>Suvir Brain Quest</footer>
+<script>
+var GROUPS = [
+  {
+    "emoji": "🛑",
+    "name": "Stopped one step early",
+    "coach": "Coach's note: each of these was RIGHT math that stopped before the finish line. Habit to build: circle what the question actually asks before solving, and when a number pops out, ask \"is this what they asked for?\"",
+    "problems": [
+      {
+        "num": 16,
+        "q": "A bike shop has 6 tricycles, and each tricycle has 3 wheels. The shop uses all of those wheels to build bicycles (2 wheels each). How many bicycles can it build?",
+        "answer": "9",
+        "walk": "<b>Step 1:</b> 6 tricycles × 3 wheels = 18 wheels.<br><b>Step 2:</b> 18 ÷ 2 = <b>9 bicycles</b>.<br><b>Trap:</b> 6 ÷ 2 = 3 uses the tricycle COUNT, not the wheels. Two steps: wheels first, bicycles second."
+      },
+      {
+        "num": 17,
+        "q": "Suvir has 12 coins: 2 quarters, 6 dimes, and 4 nickels. He buys a toy that costs exactly 75¢ and pays with the FEWEST coins possible. How many coins does he have LEFT?",
+        "answer": "7",
+        "walk": "<b>Step 1:</b> pay 75¢ with the fewest coins: 2 quarters (50¢) + 2 dimes (20¢) + 1 nickel (5¢) = 75¢. That is 5 coins.<br><b>Step 2:</b> 12 − 5 = <b>7 coins left</b>.<br><b>Trap:</b> answering the payment step instead of the question asked. Solve the payment first, then the real question."
+      },
+      {
+        "num": 20,
+        "q": "At the gem market, 1 green gem trades for 6 yellow gems, and 1 blue gem trades for 3 yellow gems. How many BLUE gems does it take to trade for 4 green gems?",
+        "answer": "8",
+        "walk": "<b>Step 1:</b> 4 green = 4 × 6 = 24 yellow.<br><b>Step 2:</b> 24 ÷ 3 = <b>8 blue</b>.<br><b>Trap:</b> pricing ONE green gem (6 yellow = 2 blue) and stopping. Finish the whole conversion chain."
+      }
+    ]
+  },
+  {
+    "emoji": "⏭️",
+    "name": "Between &amp; next traps",
+    "coach": "Coach's note: \"between\" never includes the two endpoints, and \"next\" means the FIRST one after now. Draw dots on a line for position problems; count time in chunks.",
+    "problems": [
+      {
+        "num": 4,
+        "q": "Lucia is 8th from the front of a line. Mateo is 19th from the front. How many people are standing BETWEEN them?",
+        "answer": "10",
+        "walk": "<b>Step 1:</b> draw dots at positions 8 and 19.<br><b>Step 2:</b> \"between\" excludes both of them: 19 − 8 − 1 = <b>10 people</b>.<br><b>Trap:</b> plain 19 − 8 = 11 counts one endpoint; 19 − 7 = 12 counts both. Between always subtracts 1 extra."
+      },
+      {
+        "num": 9,
+        "q": "Today's movie showtimes are 12:45, 2:15, 3:00, 4:30, 5:15, 6:45, 7:30, and 9:00. It is 4:45 now. How many minutes until the NEXT show?",
+        "answer": "30",
+        "walk": "<b>Step 1:</b> the first showtime AFTER 4:45 is 5:15.<br><b>Step 2:</b> count in chunks: 4:45 → 5:00 is 15 minutes, 5:00 → 5:15 is 15 more. 15 + 15 = <b>30 minutes</b>.<br><b>Trap:</b> subtracting the wrong pair of times (e.g. 6:45 − 5:25 style slip). Anchor on NOW first, then the next show."
+      }
+    ]
+  },
+  {
+    "emoji": "🔍",
+    "name": "Counting what you can't see",
+    "coach": "Coach's note: for shape counts, count by SIZE, smallest first, so hidden combos don't get missed. For cubes: 6 faces each, minus 2 for every spot where two cubes touch - and the bottom still counts when the problem says so.",
+    "problems": [
+      {
+        "num": 14,
+        "q": "How many rectangles of ANY size are in this figure? (Squares count as rectangles.)<svg viewBox=\"-4 -4 128 88\" style=\"max-width:220px;display:block;margin:10px 0\"><rect x=\"0\" y=\"0\" width=\"40\" height=\"40\" fill=\"rgba(255,213,74,.15)\" stroke=\"#ffd54a\" stroke-width=\"2\"/><rect x=\"40\" y=\"0\" width=\"40\" height=\"40\" fill=\"rgba(255,213,74,.15)\" stroke=\"#ffd54a\" stroke-width=\"2\"/><rect x=\"80\" y=\"0\" width=\"40\" height=\"40\" fill=\"rgba(255,213,74,.15)\" stroke=\"#ffd54a\" stroke-width=\"2\"/><rect x=\"40\" y=\"40\" width=\"40\" height=\"40\" fill=\"rgba(255,213,74,.15)\" stroke=\"#ffd54a\" stroke-width=\"2\"/></svg>",
+        "answer": "8",
+        "walk": "Count by size, smallest first:<br>• 4 single squares<br>• 2 horizontal pairs in the top row (squares 1+2, squares 2+3)<br>• 1 big rectangle: the whole top row of 3<br>• 1 vertical pair: the middle square plus the one below it<br>Total: 4 + 2 + 1 + 1 = <b>8</b>.<br><b>Trap:</b> stopping at the obvious small ones."
+      },
+      {
+        "num": 19,
+        "q": "Four unit cubes are glued together in a flat zigzag, as shown. A sticker goes on every OUTSIDE face of the shape, including the faces on the bottom. How many stickers are needed?<svg viewBox=\"-4 -4 136 92\" style=\"max-width:240px;display:block;margin:10px 0\"><rect x=\"0\" y=\"0\" width=\"40\" height=\"40\" fill=\"rgba(66,215,125,.15)\" stroke=\"#42d77d\" stroke-width=\"2\"/><text x=\"20\" y=\"25\" fill=\"#fff\" font-size=\"15\" text-anchor=\"middle\">1</text><rect x=\"44\" y=\"0\" width=\"40\" height=\"40\" fill=\"rgba(66,215,125,.15)\" stroke=\"#42d77d\" stroke-width=\"2\"/><text x=\"64\" y=\"25\" fill=\"#fff\" font-size=\"15\" text-anchor=\"middle\">2</text><rect x=\"44\" y=\"44\" width=\"40\" height=\"40\" fill=\"rgba(66,215,125,.15)\" stroke=\"#42d77d\" stroke-width=\"2\"/><text x=\"64\" y=\"69\" fill=\"#fff\" font-size=\"15\" text-anchor=\"middle\">3</text><rect x=\"88\" y=\"44\" width=\"40\" height=\"40\" fill=\"rgba(66,215,125,.15)\" stroke=\"#42d77d\" stroke-width=\"2\"/><text x=\"108\" y=\"69\" fill=\"#fff\" font-size=\"15\" text-anchor=\"middle\">4</text><text x=\"64\" y=\"96\" fill=\"#9fd0ea\" font-size=\"9\" text-anchor=\"middle\"></text></svg><p style=\"font-size:.8rem;color:#9fd0ea;margin:2px 0 0\">Seen from above: 4 cubes, each touching the next on one side.</p>",
+        "answer": "18",
+        "walk": "<b>Step 1:</b> 4 cubes × 6 faces = 24 faces.<br><b>Step 2:</b> the cubes touch in 3 spots, and each touch hides 2 faces: 24 − 6 = <b>18 stickers</b>. The bottom faces still get stickers because the problem says so.<br><b>Trap:</b> forgetting hidden faces or dropping the bottom."
+      }
+    ]
+  },
+  {
+    "emoji": "🧠",
+    "name": "Logic chains",
+    "coach": "Coach's note: write the clues out one at a time and let each clue knock out cards before reading the next.",
+    "problems": [
+      {
+        "num": 18,
+        "q": "Five cards, A through E, are placed face down in a row numbered 1 to 5. Card 3 and card 4 have the same shape AND the same color. Cards 1 and 2 have the same shape but different colors. Which letter is on card 5? Type A, B, C, D, or E.<svg viewBox=\"-4 -4 348 88\" style=\"max-width:330px;display:block;margin:10px 0\"><rect x=\"0\" y=\"0\" width=\"60\" height=\"78\" rx=\"8\" fill=\"rgba(255,255,255,.08)\" stroke=\"#fff\" stroke-width=\"1.5\"/><g transform=\"translate(0,6)\"><circle cx=\"30\" cy=\"26\" r=\"13\" fill=\"#ff5e62\"/></g><text x=\"30\" y=\"68\" fill=\"#fff\" font-size=\"14\" text-anchor=\"middle\">A</text><rect x=\"68\" y=\"0\" width=\"60\" height=\"78\" rx=\"8\" fill=\"rgba(255,255,255,.08)\" stroke=\"#fff\" stroke-width=\"1.5\"/><g transform=\"translate(68,6)\"><circle cx=\"30\" cy=\"26\" r=\"13\" fill=\"#42d77d\"/></g><text x=\"98\" y=\"68\" fill=\"#fff\" font-size=\"14\" text-anchor=\"middle\">B</text><rect x=\"136\" y=\"0\" width=\"60\" height=\"78\" rx=\"8\" fill=\"rgba(255,255,255,.08)\" stroke=\"#fff\" stroke-width=\"1.5\"/><g transform=\"translate(136,6)\"><rect x=\"17\" y=\"13\" width=\"26\" height=\"26\" transform=\"rotate(45 30 26)\" fill=\"#ff5e62\"/></g><text x=\"166\" y=\"68\" fill=\"#fff\" font-size=\"14\" text-anchor=\"middle\">C</text><rect x=\"204\" y=\"0\" width=\"60\" height=\"78\" rx=\"8\" fill=\"rgba(255,255,255,.08)\" stroke=\"#fff\" stroke-width=\"1.5\"/><g transform=\"translate(204,6)\"><circle cx=\"30\" cy=\"26\" r=\"13\" fill=\"#42d77d\"/></g><text x=\"234\" y=\"68\" fill=\"#fff\" font-size=\"14\" text-anchor=\"middle\">D</text><rect x=\"272\" y=\"0\" width=\"60\" height=\"78\" rx=\"8\" fill=\"rgba(255,255,255,.08)\" stroke=\"#fff\" stroke-width=\"1.5\"/><g transform=\"translate(272,6)\"><rect x=\"17\" y=\"13\" width=\"26\" height=\"26\" transform=\"rotate(45 30 26)\" fill=\"#42d77d\"/></g><text x=\"302\" y=\"68\" fill=\"#fff\" font-size=\"14\" text-anchor=\"middle\">E</text></svg>",
+        "answer": "A",
+        "walk": "<b>Clue 1:</b> cards 3 and 4 match in shape AND color, so they are the identical pair: the green circles, B and D.<br><b>Clue 2:</b> cards 1 and 2 share a shape. The only same-shape pair left is the diamonds, C and E.<br><b>Leftover:</b> the only card not placed is A, the red circle - so card 5 is <b>A</b>."
+      }
+    ]
+  }
+];
+var LS = "suvir-noetic-fall2026-review-v1";
+var state = { work: {}, feedback: {} };
+try { var s = localStorage.getItem(LS); if (s) state = JSON.parse(s); } catch (e) {}
+function save() { try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {} }
+
+var PROBLEMS = [];
+GROUPS.forEach(function (g, gi) {
+  g.problems.forEach(function (p) { PROBLEMS.push({ group: gi, num: p.num, q: p.q, answer: p.answer, walk: p.walk }); });
+});
+
+function mathTokens(value) {
+  var text=String(value).toLowerCase().replace(/(\d),(?=\d{3}(?:\D|$))/g,'$1');
+  return {numbers:(text.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number), words:(text.match(/[a-z]+/g)||[])};
+}
+function mathAnswerMatches(value,expected){
+  var got=mathTokens(value),want=mathTokens(expected);
+  var allowed=['cm','m','mm','l','ml','cent','cents','coin','coins','minute','minutes','bicycle','bicycles','gem','gems','person','people','rectangle','rectangles','sticker','stickers','card','is','the','answer','left'];
+  if(got.words.some(function(w){return allowed.indexOf(w)<0&&want.words.indexOf(w)<0;}))return false;
+  return got.numbers.length===want.numbers.length&&got.numbers.every(function(n,i){return n===want.numbers[i];});
+}
+
+var root = document.getElementById("root");
+GROUPS.forEach(function (g, gi) {
+  var card = document.createElement("section");
+  card.className = "card";
+  card.innerHTML = '<h3>' + g.emoji + ' ' + g.name + '</h3><p class="coach">' + g.coach + '</p><div data-group="' + gi + '"></div>';
+  root.appendChild(card);
+});
+
+var champion = document.createElement("section");
+champion.className = "card";
+champion.innerHTML = '<p id="champion">🏆 All 8 reviewed and correct - the misses are conquered!</p>';
+root.appendChild(champion);
+
+function answerAt(row) { var inp = row.querySelector('input'); return inp ? inp.value.trim() : ''; }
+
+function checkRow(gi) {
+  var row = document.querySelector('.problem[data-gi="' + gi + '"]');
+  var result = row.querySelector('.feedback');
+  var value = answerAt(row);
+  result.hidden = false;
+  row.classList.remove('correct', 'wrong');
+  if (!value) { result.textContent = 'Enter an answer, then check it here.'; return; }
+  var correct = mathAnswerMatches(value, PROBLEMS[gi].answer);
+  row.classList.add(correct ? 'correct' : 'wrong');
+  result.textContent = correct ? '✓ Correct!' : '✗ Not quite. Correct answer: ' + PROBLEMS[gi].answer + '. Try the walkthrough, then edit and check again.';
+  state.feedback[gi] = true;
+  summary(); save();
+}
+
+function summary() {
+  var correct = 0;
+  PROBLEMS.forEach(function (p, gi) {
+    var row = document.querySelector('.problem[data-gi="' + gi + '"]');
+    if (state.feedback[gi] && !row.querySelector('.feedback').hidden && row.classList.contains('correct')) correct++;
+  });
+  document.getElementById('progressFill').style.width = (correct / PROBLEMS.length * 100) + '%';
+  document.getElementById('progressLabel').textContent = correct + ' of ' + PROBLEMS.length + ' correct';
+  document.getElementById('champion').parentNode.style.display = correct === PROBLEMS.length ? 'block' : 'none';
+}
+
+PROBLEMS.forEach(function (p, gi) {
+  var box = document.querySelector('div[data-group="' + p.group + '"]');
+  var row = document.createElement('div');
+  row.className = 'problem';
+  row.setAttribute('data-gi', gi);
+  row.innerHTML = '<div class="qline"><span class="qnum">Contest #' + p.num + '</span>' + p.q + '</div>' +
+    '<input id="rev-' + gi + '" aria-label="Answer for contest problem ' + p.num + '" placeholder="Your answer" autocomplete="off">' +
+    '<button type="button">Check answer</button>' +
+    '<p class="feedback" role="status" aria-live="polite" hidden></p>' +
+    '<details class="walk"><summary>Show walkthrough</summary><div class="steps">' + p.walk + '</div></details>';
+  box.appendChild(row);
+  var old = state.work[gi] || {};
+  var inp = row.querySelector('input');
+  inp.value = old.answer || '';
+  row.querySelector('button').addEventListener('click', function () { checkRow(gi); });
+  row.addEventListener('input', function () {
+    row.querySelector('.feedback').hidden = true;
+    row.classList.remove('correct', 'wrong');
+    delete state.feedback[gi];
+    summary(); save();
+  });
+  inp.addEventListener('input', function () {
+    state.work[gi] = { answer: inp.value };
+    save();
+  });
+});
+
+PROBLEMS.forEach(function (p, gi) {
+  if (state.feedback[gi]) checkRow(gi);
+});
+summary();
+</script>
+</body></html>
