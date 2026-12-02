@@ -455,6 +455,7 @@ function summary() {
   var correct = 0, checked = 0, answered = 0;
   PROBLEMS.forEach(function (p, gi) {
     var row = document.querySelector('.problem[data-gi="' + gi + '"]');
+    if (!row) return;
     if (answerAt(row)) answered++;
     if (state.feedback[gi] && !row.querySelector('.mathResult').hidden) {
       checked++;
