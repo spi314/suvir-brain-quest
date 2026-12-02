@@ -187,6 +187,7 @@ function summary() {
   var correct = 0;
   PROBLEMS.forEach(function (p, gi) {
     var row = document.querySelector('.problem[data-gi="' + gi + '"]');
+    if (!row) return;
     if (state.feedback[gi] && !row.querySelector('.feedback').hidden && row.classList.contains('correct')) correct++;
   });
   document.getElementById('progressFill').style.width = (correct / PROBLEMS.length * 100) + '%';
