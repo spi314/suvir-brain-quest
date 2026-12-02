@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noetic Practice Bank 2 - Suvir Brain Quest</title>
+<style>
+:root{color-scheme:dark;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:Verdana,'Segoe UI',Arial,sans-serif;background:linear-gradient(160deg,#0d2b45,#123a5c 55%,#0b2036);color:#eef7ff;min-height:100vh;padding-bottom:110px;}
+header{padding:18px 16px 8px;text-align:center;}
+header h1{margin:0 0 4px;font-size:1.7rem;color:#ffd54a;}
+header p{margin:4px 0;color:#cfe8ff;}
+a{color:#ffd54a;}
+nav.top{padding:0 16px 10px;text-align:center;font-size:.95rem;}
+nav.top a{margin:0 10px;}
+main{max-width:760px;margin:0 auto;padding:0 12px 40px;}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px;margin:12px 0;}
+.card h3{margin:0 0 8px;font-size:1.05rem;}
+.card p,.card li{color:#e8f4ff;font-size:.95rem;line-height:1.5;}
+.problem{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-left:4px solid #ffd54a;border-radius:14px;padding:14px;margin:12px 0;}
+.problem.correct{border-left-color:#42d77d;}
+.problem.wrong{border-left-color:#ff8a8a;}
+.problem .qline{font-size:1rem;line-height:1.55;color:#eef7ff;}
+.problem .qnum{display:inline-block;background:#ffd54a;color:#142536;font-weight:800;border-radius:8px;padding:2px 9px;margin-right:8px;}
+.problem input{width:100%;max-width:280px;min-height:48px;padding:12px;font:inherit;font-size:1.05rem;border:2px solid #b6d1df;border-radius:10px;background:#fff;color:#142536;margin:10px 8px 0 0;}
+.problem .feedback{margin:10px 0 0;font-weight:700;}
+.problem.correct .feedback{color:#a6ff7e;}
+.problem.wrong .feedback{color:#ffb8b8;}
+button{min-height:44px;padding:11px 18px;border:0;border-radius:10px;font:inherit;font-weight:800;background:#ffd54a;color:#142536;cursor:pointer;}
+button.ghost{background:#2a5578;color:#dff1ff;}
+.progress-wrap{max-width:760px;margin:10px auto 0;padding:0 12px;}
+.progress-bar{background:rgba(255,255,255,.15);border-radius:999px;height:14px;overflow:hidden;}
+.progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#42d77d,#a6ff7e);transition:width .5s ease;}
+.progress-label{font-size:.85rem;color:#cfeeff;margin-top:5px;text-align:center;}
+#champion{text-align:center;font-size:1.15rem;font-weight:800;color:#a6ff7e;}
+#timerFloat{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:50;background:#0d2b45;border:2px solid #ffd54a;border-radius:16px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.45);text-align:center;min-width:250px;}
+#timerFloat .tlabel{font-size:.7rem;letter-spacing:.08em;color:#bfe3ff;text-transform:uppercase;}
+#clock{font-size:1.8rem;font-weight:800;color:#a6ff7e;font-variant-numeric:tabular-nums;margin:2px 0 4px;}
+#clock.stopped{color:#ffd54a;}
+#timerFloat .tmsg{font-size:.8rem;color:#a6ff7e;font-weight:700;min-height:1em;margin-top:2px;}
+#timerFloat button{min-height:38px;padding:7px 14px;font-size:.9rem;margin:0 3px;}
+footer{text-align:center;color:#bfe3ff;font-size:.85rem;padding:10px 0 26px;}
+@media(max-width:420px){html{font-size:16px;}header h1{font-size:1.4rem;}main{padding:0 10px 30px;}}
+@media(max-width:560px){
+#timerFloat{min-width:0;padding:6px 10px;display:flex;align-items:center;gap:8px;}
+#timerFloat .tlabel{display:none;}
+#clock{font-size:1.2rem;margin:0;}
+#timerFloat button{min-height:34px;padding:5px 10px;font-size:.8rem;margin:0;}
+#timerFloat .tmsg{font-size:.7rem;margin:0 0 0 2px;max-width:110px;}
+#timerFloat>div{display:flex;gap:4px;}
+}
+</style></head><body>
+<header><h1>🏆 Noetic Practice Bank 2</h1>
+<p>20 new problems in real contest style. Type answers, check them, beat the clock!</p></header>
+<nav class='top'><a href='index.html'>🏆 Noetic practice home</a><a href='../index.html'>🏠 Brain Quest home</a></nav>
+<div class='progress-wrap'>
+  <div class='progress-bar'><div class='progress-fill' id='progressFill'></div></div>
+  <div class='progress-label' id='progressLabel'>0 of 20 correct</div>
+</div>
+<main id='root'>
+<section class='card'><h3>📋 How this bank works</h3>
+<p>20 problems, Noetic contest style - most take two or three steps, so read carefully and finish every step. Type an answer and tap <b>Check answer</b>. The timer floats at the bottom of the screen: tap <b>Start</b> when you begin and <b>Stop</b> when you finish to see your time. The real contest gives 45 minutes for 20 problems. Work saves on this device.</p></section>
+</main>
+<div id='timerFloat' role='timer' aria-label='Practice timer'>
+  <div class='tlabel'>Practice timer</div>
+  <div id='clock'>0:00</div>
+  <div>
+    <button id='btnStart'>▶ Start</button>
+    <button id='btnStop' class='ghost'>⏸ Stop</button>
+    <button id='btnReset' class='ghost'>↺ Reset</button>
+  </div>
+  <div class='tmsg' id='tmsg'></div>
+</div>
+<footer>Suvir Brain Quest</footer>
+<script>
+var PROBLEMS = [{"q": "Lily has 4 strips of stickers, with 3 stickers in each strip. All the stickers are shared into new strips of 2 stickers each. How many new strips is that?", "answer": "6", "fig": null}, {"q": "At a trading fair, 1 sun bead trades for 8 star beads, and 1 moon bead trades for 4 star beads. How many moon beads does it take to trade for 3 sun beads?", "answer": "6", "fig": null}, {"q": "Ava has 10 coins: 2 quarters, 6 dimes, and 2 nickels. Ava buys a snack that costs exactly 80¢ and pays with the FEWEST coins possible. How many coins does Ava have LEFT?", "answer": "5", "fig": null}, {"q": "On a bookshelf, a red book is in position 5 and a blue book is in position 17, counting from the left. How many books sit BETWEEN them?", "answer": "11", "fig": null}, {"q": "A puppet show starts at these times: 11:30 am, 12:45 pm, 2:00 pm, 3:15 pm, 4:30 pm, 5:45 pm. It is now 12:55 pm. How many minutes until the NEXT puppet show?", "answer": "65", "fig": null}, {"q": "How many rectangles of ANY size are in this figure? (Squares count as rectangles.)", "answer": "21", "fig": "<svg viewBox=\"0 0 172 172\" style=\"max-width:260px;height:auto;display:block;margin:10px 0 2px\" role=\"img\"><rect x=\"8\" y=\"8\" width=\"52\" height=\"52\" fill=\"rgba(255,255,255,.10)\" stroke=\"#7ec8ff\" stroke-width=\"2\"/><rect x=\"60\" y=\"8\" width=\"52\" height=\"52\" fill=\"rgba(255,255,255,.10)\" stroke=\"#7ec8ff\" stroke-width=\"2\"/><rect x=\"112\" y=\"8\" width=\"52\" height=\"52\" fill=\"rgba(255,255,255,.10)\" stroke=\"#7ec8ff\" stroke-width=\"2\"/><rect x=\"8\" y=\"60\" width=\"52\" height=\"52\" fill=\"rgba(255,255,255,.10)\" stroke=\"#7ec8ff\" stroke-width=\"2\"/><rect x=\"60\" y=\"60\" width=\"52\" height=\"52\" fill=\"rgba(255,255,255,.10)\" stroke=\"#7ec8ff\" stroke-width=\"2\"/><rect x=\"112\" y=\"60\" width=\"52\" height=\"52\" fill=\"rgba(255,255,255,.10)\" stroke=\"#7ec8ff\" stroke-width=\"2\"/><rect x=\"60\" y=\"112\" width=\"52\" height=\"52\" fill=\"rgba(255,255,255,.10)\" stroke=\"#7ec8ff\" stroke-width=\"2\"/></svg>"}, {"q": "3 unit cubes are snapped together in a flat shape, as shown from above. A sticker goes on every OUTSIDE face of the shape, including the faces on the bottom. How many stickers are needed?", "answer": "14", "fig": "<svg viewBox=\"0 0 120 120\" style=\"max-width:260px;height:auto;display:block;margin:10px 0 2px\" role=\"img\"><rect x=\"8\" y=\"8\" width=\"52\" height=\"52\" fill=\"rgba(255,255,255,.10)\" stroke=\"#7ec8ff\" stroke-width=\"2\"/><text x=\"34.0\" y=\"41.0\" text-anchor=\"middle\" font-size=\"20\" fill=\"#dff1ff\">1</text><rect x=\"60\" y=\"8\" width=\"52\" height=\"52\" fill=\"rgba(255,255,255,.10)\" stroke=\"#7ec8ff\" stroke-width=\"2\"/><text x=\"86.0\" y=\"41.0\" text-anchor=\"middle\" font-size=\"20\" fill=\"#dff1ff\">2</text><rect x=\"60\" y=\"60\" width=\"52\" height=\"52\" fill=\"rgba(255,255,255,.10)\" stroke=\"#7ec8ff\" stroke-width=\"2\"/><text x=\"86.0\" y=\"93.0\" text-anchor=\"middle\" font-size=\"20\" fill=\"#dff1ff\">3</text></svg><div style=\"font-size:.8rem;color:#bfe3ff;margin:2px 0 0\">Seen from above: each numbered square is one cube.</div>"}, {"q": "Five lettered cards are placed face down in a row numbered 1 to 5. The picture shows what is on each card. Card 1 and card 5 have the same shape AND the same color. Card 3 and card 4 have the same shape but different colors. Which letter is on card 2? Type A, B, C, D, or E.", "answer": "C", "fig": "<svg viewBox=\"0 0 270 66\" style=\"max-width:100%;height:auto;display:block;margin:10px 0 2px\" role=\"img\"><rect x=\"5\" y=\"4\" width=\"46\" height=\"58\" rx=\"8\" fill=\"rgba(255,255,255,.08)\" stroke=\"#bfe3ff\" stroke-width=\"1.5\"/><path d=\"M25 12 L38 37 L12 37 Z\" transform=\"translate(3,4)\" fill=\"#c9a6ff\" stroke=\"#12305a\" stroke-width=\"1\"/><text x=\"28\" y=\"57\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#eef7ff\">A</text><rect x=\"58\" y=\"4\" width=\"46\" height=\"58\" rx=\"8\" fill=\"rgba(255,255,255,.08)\" stroke=\"#bfe3ff\" stroke-width=\"1.5\"/><path d=\"M25 12 L38 37 L12 37 Z\" transform=\"translate(56,4)\" fill=\"#c9a6ff\" stroke=\"#12305a\" stroke-width=\"1\"/><text x=\"81\" y=\"57\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#eef7ff\">B</text><rect x=\"111\" y=\"4\" width=\"46\" height=\"58\" rx=\"8\" fill=\"rgba(255,255,255,.08)\" stroke=\"#bfe3ff\" stroke-width=\"1.5\"/><path d=\"M25 14 a11 11 0 1 0 0.001 0 Z\" transform=\"translate(109,4)\" fill=\"#ffc46e\" stroke=\"#12305a\" stroke-width=\"1\"/><text x=\"134\" y=\"57\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#eef7ff\">C</text><rect x=\"164\" y=\"4\" width=\"46\" height=\"58\" rx=\"8\" fill=\"rgba(255,255,255,.08)\" stroke=\"#bfe3ff\" stroke-width=\"1.5\"/><path d=\"M25 12 L38 37 L12 37 Z\" transform=\"translate(162,4)\" fill=\"#ffc46e\" stroke=\"#12305a\" stroke-width=\"1\"/><text x=\"187\" y=\"57\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#eef7ff\">D</text><rect x=\"217\" y=\"4\" width=\"46\" height=\"58\" rx=\"8\" fill=\"rgba(255,255,255,.08)\" stroke=\"#bfe3ff\" stroke-width=\"1.5\"/><path d=\"M25 12 L38 37 L12 37 Z\" transform=\"translate(215,4)\" fill=\"#7ec8ff\" stroke=\"#12305a\" stroke-width=\"1\"/><text x=\"240\" y=\"57\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#eef7ff\">E</text></svg>"}, {"q": "A birthday party starts at 7:10 pm and ends at 8:05 pm. How many minutes long is it?", "answer": "55", "fig": null}, {"q": "On a balance scale, 2 bricks exactly balance 8 stones. How many stones will balance 4 bricks?", "answer": "16", "fig": null}, {"q": "There are 8 bikes and tricycles in a shed, with 20 wheels in all. How many tricycles are in the shed?", "answer": "4", "fig": null}, {"q": "Each row of a theater has 6 more seats than the row before. Row 1 has 9 seats. How many seats does row 10 have?", "answer": "63", "fig": null}, {"q": "Ivy buys a kite for 45¢ and a snack for 30¢. Ivy pays with 1 dollar bill. How many cents of change does Ivy get back?", "answer": "25", "fig": null}, {"q": "Zoe is 9 years old now. How old was Zoe 2 years ago?", "answer": "7", "fig": null}, {"q": "There are 27 cookies. They are shared out 4 at a time until fewer than 4 are left. How many cookies are left over?", "answer": "3", "fig": null}, {"q": "In this grid, both rows add to the same total, and both columns add to the same total. Top row: 9 + ? Bottom row: 3 + 9. The bottom row adds to 12. What is the missing number?", "answer": "3", "fig": null}, {"q": "A staircase pattern: step 1 uses 1 block, step 2 uses 2 blocks, and each step uses one more. How many blocks do the first 4 steps use together?", "answer": "10", "fig": null}, {"q": "Today is Friday. Maya's recital is 6 days from today (counting tomorrow as 1 day). On what day of the week is the recital?", "answer": "Thursday", "fig": null}, {"q": "Children stand in a line. Ethan is 3rd from the front and Leo is 11th from the front. How many children are BETWEEN them?", "answer": "7", "fig": null}, {"q": "At a trading fair, 1 sun bead trades for 10 star beads, and 1 moon bead trades for 2 star beads. How many moon beads does it take to trade for 3 sun beads?", "answer": "15", "fig": null}];;
+var LS = 'suvir-noetic-bank-2-v1';
+var state = { work: {}, feedback: {} };
+try { var s = localStorage.getItem(LS); if (s) state = JSON.parse(s); } catch (e) {}
+function save() { try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {} }
+
+var root = document.getElementById("root");
+var champion = document.createElement("section");
+champion.className = "card";
+champion.innerHTML = '<p id="champion">🏆 All 20 correct!</p>';
+champion.style.display = "none";
+root.appendChild(champion);
+
+function norm(s) { return String(s).toLowerCase().trim(); }
+function mathAnswerMatches(value, answer) {
+  var v = norm(value), a = norm(answer);
+  if (!v) return false;
+  v = v.replace(/,/g, ''); a = a.replace(/,/g, '');
+  // times: 6:05 -> 605
+  var vt = v.replace(/[^0-9a-z]/g, ''), at = a.replace(/[^0-9a-z]/g, '');
+  if (vt === at) return true;
+  // plural/singular word answers (diamond/diamonds, friday)
+  if (vt === at + 's' || at === vt + 's') return true;
+  // strip trailing unit words after a number ("9 bicycles")
+  var m = v.match(/^\s*(-?\d+(?:[.:]\d+)?)\s*[a-z]*\s*$/);
+  if (m) {
+    var core = m[1].replace(/[^0-9]/g, '');
+    if (core && core === at.replace(/[^0-9]/g, '') && /^[0-9]+$/.test(at.replace(/[^0-9]/g, '')) && !/^[0-9]+$/.test(at) === false) {
+      if (core === at.replace(/[^0-9]/g,'')) return true;
+    }
+  }
+  // plain number compare
+  if (/^-?\d+$/.test(v) && /^-?\d+$/.test(a)) return parseInt(v,10) === parseInt(a,10);
+  return false;
+}
+function answerAt(row) { var inp = row.querySelector('input'); return inp ? inp.value.trim() : ''; }
+
+function checkRow(gi) {
+  var row = document.querySelector('.problem[data-gi="' + gi + '"]');
+  var result = row.querySelector('.feedback');
+  var value = answerAt(row);
+  result.hidden = false;
+  row.classList.remove('correct', 'wrong');
+  if (!value) { result.textContent = 'Type your answer first.'; return; }
+  var correct = mathAnswerMatches(value, PROBLEMS[gi].answer);
+  row.classList.add(correct ? 'correct' : 'wrong');
+  result.textContent = correct ? '✓ Correct!' : '✗ Not quite. Correct answer: ' + PROBLEMS[gi].answer + '. Check each step and try again.';
+  state.feedback[gi] = true;
+  summary(); save();
+  if (correct) maybeFinish();
+}
+function summary() {
+  var correct = 0;
+  PROBLEMS.forEach(function (p, gi) {
+    var row = document.querySelector('.problem[data-gi="' + gi + '"]');
+    if (state.feedback[gi] && !row.querySelector('.feedback').hidden && row.classList.contains('correct')) correct++;
+  });
+  document.getElementById('progressFill').style.width = (correct / PROBLEMS.length * 100) + '%';
+  document.getElementById('progressLabel').textContent = correct + ' of ' + PROBLEMS.length + ' correct';
+  document.getElementById('champion').parentNode.style.display = correct === PROBLEMS.length ? 'block' : 'none';
+}
+
+PROBLEMS.forEach(function (p, gi) {
+  var row = document.createElement('div');
+  row.className = 'problem';
+  row.setAttribute('data-gi', gi);
+  row.innerHTML = '<div class="qline"><span class="qnum">' + (gi+1) + '</span>' + p.q + (p.fig || '') + '</div>' +
+    '<input id="bank-' + gi + '" aria-label="Answer for problem ' + (gi+1) + '" placeholder="Your answer" autocomplete="off">' +
+    '<button type="button">Check answer</button>' +
+    '<p class="feedback" role="status" aria-live="polite" hidden></p>';
+  root.insertBefore(row, champion);
+  var old = state.work[gi] || {};
+  var inp = row.querySelector('input');
+  inp.value = old.answer || '';
+  row.querySelector('button').addEventListener('click', function () { checkRow(gi); });
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') checkRow(gi); });
+  row.addEventListener('input', function () {
+    row.querySelector('.feedback').hidden = true;
+    row.classList.remove('correct', 'wrong');
+    delete state.feedback[gi];
+    summary(); save();
+  });
+  inp.addEventListener('input', function () { state.work[gi] = { answer: inp.value }; save(); });
+  if (state.feedback[gi]) checkRow(gi);
+});
+summary();
+
+/* floating stopwatch */
+var t0 = null, elapsed = 0, tick = null, running = false;
+var clockEl = document.getElementById('clock'), tmsg = document.getElementById('tmsg');
+function fmt(ms) {
+  var s = Math.floor(ms / 1000);
+  return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+}
+function render() { clockEl.textContent = fmt(elapsed + (running ? Date.now() - t0 : 0)); }
+function startTimer() {
+  if (running) return;
+  running = true; t0 = Date.now();
+  tick = setInterval(render, 500);
+  clockEl.classList.remove('stopped'); tmsg.textContent = '';
+  render();
+}
+function stopTimer(msg) {
+  if (!running && elapsed === 0) { tmsg.textContent = 'Tap Start first.'; return; }
+  if (running) { elapsed += Date.now() - t0; running = false; clearInterval(tick); }
+  clockEl.classList.add('stopped');
+  tmsg.textContent = msg || ('You took ' + fmt(elapsed) + '!');
+  render();
+}
+function resetTimer() {
+  running = false; clearInterval(tick); elapsed = 0;
+  clockEl.classList.remove('stopped'); tmsg.textContent = '';
+  render();
+}
+function maybeFinish() {
+  var label = document.getElementById('progressLabel').textContent;
+  if (label.indexOf(PROBLEMS.length + ' of ' + PROBLEMS.length) === 0 && (running || elapsed > 0)) {
+    stopTimer('All 20 correct in ' + fmt(elapsed + (running ? Date.now() - t0 : 0)) + '! Amazing!');
+    document.getElementById('champion').textContent = '🏆 All 20 correct in ' + fmt(elapsed) + '!';
+  }
+}
+document.getElementById('btnStart').addEventListener('click', startTimer);
+document.getElementById('btnStop').addEventListener('click', function () { stopTimer(); });
+document.getElementById('btnReset').addEventListener('click', resetTimer);
+render();
+</script>
+</body>
+</html>
