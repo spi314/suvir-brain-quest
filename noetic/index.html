@@ -52,6 +52,9 @@ footer{text-align:center;color:#bfe3ff;font-size:.85rem;padding:10px 0 26px;}
 <section class="card"><h3>🔎 Fall 2026 Contest Review</h3>
 <a class="testlink" href="fall2026-review.html">✏️ Review the 8 missed problems <span style="color:#a6ff7e">NEW</span><span class="status" id="streview">The 8 misses from Suvir's graded Fall 2026 test, restated with step-by-step walkthroughs and coach's notes - review together, then type answers to check</span></a>
 </section>
+<section class="card"><h3>💪 Noetic Practice Banks <span style="color:#a6ff7e">NEW</span></h3>
+<a class="testlink" href="bank-1.html">🏦 Bank 1<span class="status" id="stb1">20 fresh problems &bull; floating timer</span></a><a class="testlink" href="bank-2.html">🏦 Bank 2<span class="status" id="stb2">20 fresh problems &bull; floating timer</span></a><a class="testlink" href="bank-3.html">🏦 Bank 3<span class="status" id="stb3">20 fresh problems &bull; floating timer</span></a><a class="testlink" href="bank-4.html">🏦 Bank 4<span class="status" id="stb4">20 fresh problems &bull; floating timer</span></a><a class="testlink" href="bank-5.html">🏦 Bank 5<span class="status" id="stb5">20 fresh problems &bull; floating timer</span></a><a class="testlink" href="bank-6.html">🏦 Bank 6<span class="status" id="stb6">20 fresh problems &bull; floating timer</span></a>
+</section>
 <section class="card"><h3>📚 The practice tests</h3>
 <a class="testlink" href="test-1.html">📝 Practice Test 1<span class="status" id="st1">20 problems &bull; 45 minutes &bull; 100 points</span></a><a class="testlink" href="test-2.html">📝 Practice Test 2<span class="status" id="st2">20 problems &bull; 45 minutes &bull; 100 points</span></a><a class="testlink" href="test-3.html">📝 Practice Test 3<span class="status" id="st3">20 problems &bull; 45 minutes &bull; 100 points</span></a><a class="testlink" href="test-4.html">📝 Practice Test 4<span class="status" id="st4">20 problems &bull; 45 minutes &bull; 100 points</span></a><a class="testlink" href="test-5.html">📝 Practice Test 5<span class="status" id="st5">20 problems &bull; 45 minutes &bull; 100 points</span></a><a class="testlink" href="test-6.html">📝 Practice Test 6<span class="status" id="st6">20 problems &bull; 45 minutes &bull; 100 points</span></a><a class="testlink" href="test-7.html">📝 Practice Test 7 <span style="color:#a6ff7e">NEW</span><span class="status" id="st7">20 problems &bull; 45 minutes &bull; 100 points</span></a><a class="testlink" href="test-8.html">📝 Practice Test 8 <span style="color:#a6ff7e">NEW</span><span class="status" id="st8">20 problems &bull; 45 minutes &bull; 100 points</span></a>
 <a class="testlink" href="test-9.html">🧩 Practice Test 9 <span style="color:#a6ff7e">NEW</span><span class="status" id="st9">20 problems &bull; 45 minutes &bull; 100 points</span></a><a class="testlink" href="test-10.html">🧩 Practice Test 10 <span style="color:#a6ff7e">NEW</span><span class="status" id="st10">20 problems &bull; 45 minutes &bull; 100 points</span></a>
@@ -65,6 +68,14 @@ try{
   if(rv&&rv.work){const n=Object.keys(rv.work).filter(k=>rv.work[k]&&String(rv.work[k].answer||'').trim()!=='').length;
     if(n>0)document.getElementById('streview').textContent=n+' of 8 answered - saves on this device';}
 }catch(e){}
+for(let b=1;b<=6;b++){
+  try{
+    const st=JSON.parse(localStorage.getItem('suvir-noetic-bank-'+b+'-v1')||'null');
+    const el=document.getElementById('stb'+b);
+    if(st&&st.work&&el){const n=Object.keys(st.work).filter(k=>st.work[k]&&String(st.work[k].answer||'').trim()!=='').length;
+      if(n>0)el.textContent=n+' of 20 answered - saves on this device';}
+  }catch(e){}
+}
 for(let i=1;i<=10;i++){
   try{
     const best=localStorage.getItem('suvir-noetic-test-'+i+(i===6?'-v2:best':'-v1:best'));
