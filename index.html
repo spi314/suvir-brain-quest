@@ -28,6 +28,13 @@ footer{text-align:center;color:#bfe3ff;font-size:.85rem;padding:10px 0 26px;}
 <p class="sub">Pick a section to start!</p></header>
 <main>
 
+<a class="tile" href="week-dec7-11.html">
+  <div class="row"><div class="emoji">🧊</div>
+  <div><h2>This Week: Dec 7-11</h2>
+  <p>The Arctic and the main idea. Daily reading, possessive apostrophes, long multiplication, science, and World Smarts. Starts Monday.</p>
+  <span class="tag green">THIS WEEK</span><span class="status" id="weekStatus"></span></div></div>
+</a>
+
 <a class="tile" href="noetic/index.html">
   <div class="row"><div class="emoji">🏆</div>
   <div><h2>Noetic Contest Practice</h2>
@@ -55,6 +62,7 @@ try{
   var bests=[];
   for(var i=1;i<=10;i++){var b=localStorage.getItem('suvir-noetic-test-'+i+'-v1:best');if(b)bests.push('Test '+i+': '+b+'/20');}
   if(bests.length)document.getElementById('noeticStatus').textContent='Best so far - '+bests.join(' · ');
+  try{var wk=JSON.parse(localStorage.getItem('suvir-brain-quest-week-dec7-11-v1')||'null');if(wk&&wk.done){var wd=Object.keys(wk.done).filter(function(k){return wk.done[k];}).length;if(wd>0)document.getElementById('weekStatus').textContent=wd+' of 5 days complete';}}catch(e){}
   var g=JSON.parse(localStorage.getItem('suvir-word-gym-v1')||'null');
   if(g&&g.answers){var ga=Object.keys(g.answers).filter(function(k){return String(g.answers[k]).trim()!=='';}).length;
     if(ga>0)document.getElementById('gymStatus').textContent=ga+' of 20 answered';}
