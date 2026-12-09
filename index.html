@@ -74,7 +74,7 @@ try{
   if(g&&g.answers){var ga=Object.keys(g.answers).filter(function(k){return String(g.answers[k]).trim()!=='';}).length;
     if(ga>0)document.getElementById('gymStatus').textContent=ga+' of 20 answered';}
   var m=JSON.parse(localStorage.getItem('suvir-mult-wp-gym-v1')||'null');
-  if(m&&m.allCorrect>0)document.getElementById('multStatus').textContent=m.allCorrect+' parts correct all-time - set '+m.setNum;
+  if(m&&m.allCorrect>0)document.getElementById('multStatus').textContent=(m.allCorrect===1?'1 part':m.allCorrect+' parts')+' correct all-time - set '+m.setNum;
 }catch(e){}
 </script>
 </body></html>

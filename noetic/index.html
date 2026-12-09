@@ -73,7 +73,7 @@ try{
 }catch(e){}
 try{
   const mwp=JSON.parse(localStorage.getItem('suvir-mult-wp-gym-v1')||'null');
-  if(mwp&&mwp.allCorrect>0)document.getElementById('stmult').textContent=mwp.allCorrect+' parts correct all-time - saves on this device';
+  if(mwp&&mwp.allCorrect>0)document.getElementById('stmult').textContent=(mwp.allCorrect===1?'1 part':mwp.allCorrect+' parts')+' correct all-time - saves on this device';
 }catch(e){}
 for(let b=1;b<=6;b++){
   try{
