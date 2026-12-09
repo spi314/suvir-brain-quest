@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multiplication Word Problems - Suvir Brain Quest</title>
+<style>
+:root{color-scheme:dark;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{margin:0;font-family:Verdana,'Segoe UI',Arial,sans-serif;background:linear-gradient(160deg,#0d2b45,#123a5c 55%,#0b2036);color:#eef7ff;min-height:100vh;}
+header{padding:18px 16px 8px;text-align:center;}
+header h1{margin:0 0 4px;font-size:1.6rem;color:#ffd54a;}
+header p{margin:4px 0;color:#cfe8ff;}
+a{color:#ffd54a;}
+nav.top{padding:0 16px 10px;text-align:center;font-size:.95rem;}
+nav.top a{margin:0 10px;}
+main{max-width:760px;margin:0 auto;padding:0 12px 40px;}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px;margin:12px 0;}
+.card h3{margin:0 0 8px;font-size:1.05rem;}
+.card p,.card li{color:#e8f4ff;font-size:.95rem;line-height:1.5;}
+.card ul{margin:8px 0 0;padding-left:20px;}
+#scoreBar{position:sticky;top:0;z-index:5;background:linear-gradient(160deg,#12395c,#0d2b45);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 16px;margin:12px 0;box-shadow:0 4px 18px rgba(0,0,0,.35);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;}
+#scoreBar .stat{font-size:.95rem;color:#dff1ff;}
+#scoreBar .stat b{color:#a6ff7e;}
+.problem{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-left:4px solid #ffd54a;border-radius:14px;padding:14px;margin:12px 0;}
+.problem .qline{font-size:1rem;line-height:1.55;color:#eef7ff;}
+.problem .qnum{display:inline-block;background:#ffd54a;color:#142536;font-weight:800;border-radius:8px;padding:2px 9px;margin-right:8px;}
+.part{margin:12px 0 0;padding:10px 10px 12px;background:rgba(255,255,255,.04);border-radius:10px;}
+.part .partq{font-size:.98rem;line-height:1.5;color:#eef7ff;}
+.part input{width:100%;max-width:240px;min-height:48px;padding:12px;font:inherit;font-size:1.05rem;border:2px solid #b6d1df;border-radius:10px;background:#fff;color:#142536;margin:10px 8px 0 0;}
+.part .feedback{margin:10px 0 0;font-weight:700;}
+.part.correct .feedback{color:#a6ff7e;}
+.part.wrong .feedback{color:#ffb8b8;}
+.part.correct input{border-color:#42d77d;}
+.part.wrong input{border-color:#ff8a8a;}
+button{min-height:44px;padding:11px 18px;border:0;border-radius:10px;font:inherit;font-weight:800;background:#ffd54a;color:#142536;cursor:pointer;}
+button.ghost{background:#2a5578;color:#dff1ff;}
+button.big{font-size:1.05rem;padding:14px 26px;}
+.solbtn{margin-top:12px;}
+.solution{margin:12px 0 0;padding:12px;border-radius:10px;background:rgba(166,255,126,.08);border:1px solid rgba(166,255,126,.35);}
+.solution h4{margin:0 0 6px;font-size:.95rem;color:#a6ff7e;}
+.solution p{margin:6px 0;font-size:.92rem;line-height:1.55;color:#dff5d0;}
+.solution .step{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.06);border-radius:8px;padding:6px 10px;display:inline-block;margin:2px 0;}
+.center{text-align:center;margin:18px 0;}
+#champion{display:none;text-align:center;font-size:1.15rem;font-weight:800;color:#a6ff7e;}
+footer{text-align:center;color:#bfe3ff;font-size:.85rem;padding:10px 0 26px;}
+@media(max-width:420px){html{font-size:16px;}header h1{font-size:1.35rem;}main{padding:0 10px 30px;}}
+</style></head><body>
+<header><h1>✖️ Two-Part Multiplication Word Problems</h1>
+<p>Every problem has two parts. Solve Part 1 first - you need it for Part 2!</p></header>
+<nav class="top"><a href="index.html">🏆 Noetic Contest Practice</a><a href="../index.html">🏠 Brain Quest home</a></nav>
+<main>
+<section class="card"><h3>🎮 How this works</h3>
+<ul>
+<li>Each story has <b>two parts</b>. Type your answer for each part and press <b>Check</b>.</li>
+<li><b>No hints first</b> - try it yourself! After you check an answer, a <b>Show how it was worked out</b> button appears with the full solution.</li>
+<li>Press <b>Give me more problems</b> for a brand-new set. You can keep going as long as you like!</li>
+<li>Your score saves on this iPad.</li>
+</ul></section>
+<div id="scoreBar">
+  <span class="stat">Set <b id="setNum">1</b></span>
+  <span class="stat">This set: <b id="setScore">0 / 12</b> parts correct</span>
+  <span class="stat">All time: <b id="allScore">0</b> parts correct</span>
+</div>
+<div id="root"></div>
+<p id="champion">🏆 Whole set correct - multiplication master!</p>
+<div class="center"><button class="big" id="moreBtn">Give me more problems ➜</button></div>
+</main>
+<footer>Suvir Brain Quest</footer>
+<script>
+"use strict";
+//GEN-START
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+var NAMES=["Mia","Leo","Ravi","Nora","Sam","Ava","Ivy","Hugo","Tara","Caleb","June","Omar","Priya","Diego","Zoe","Eli","Anya","Marco","Lily","Noah"];
+function twoNames(){var a=pick(NAMES),b=pick(NAMES),g=0;while(b===a&&g<50){b=pick(NAMES);g++;}return[a,b];}
+// Singapore-style partial products: 6 x 24 = (6 x 20) + (6 x 4) = 120 + 24 = 144
+function multSteps(x,y){
+  var a=Math.min(x,y),b=Math.max(x,y);
+  var prod=a*b;
+  if(b<10||a===1){return x+" × "+y+" = "+fmt(prod);}
+  var parts=[],sums=[];
+  var h=Math.floor(b/100)*100;
+  if(h>0){parts.push("("+a+" × "+h+")");sums.push(fmt(a*h));}
+  var rem=b%100,t=Math.floor(rem/10)*10,o=rem%10;
+  if(t>0){parts.push("("+a+" × "+t+")");sums.push(fmt(a*t));}
+  if(o>0){parts.push("("+a+" × "+o+")");sums.push(fmt(a*o));}
+  if(parts.length===1){return x+" × "+y+" = "+fmt(prod);}
+  return a+" × "+b+" = "+parts.join(" + ")+" = "+sums.join(" + ")+" = "+fmt(prod);
+}
+function money(n){return "$"+fmt(n);}
+
+var TEMPLATES=[
+// 1. multiply, then subtract (left over)
+function(){
+  var sk=pick([["boxes","crayons","an art project"],["bags","marbles","a marble game"],["cartons","juice boxes","the school picnic"],["baskets","apples","a pie-baking day"],["shelves","books","a book swap"]]);
+  var n=rnd(3,9),k=rnd(12,48),total=n*k;
+  var used=rnd(11,Math.max(12,total-15));
+  var nm=pick(NAMES);
+  return{type:"mult-sub",params:{n:n,k:k,u:used},
+    story:"The classroom has "+n+" "+sk[0]+" of "+sk[1]+", with "+k+" "+sk[1]+" in each one. The class uses "+used+" "+sk[1]+" for "+sk[2]+".",
+    parts:[
+      {q:"How many "+sk[1]+" are there in all?",a:total,
+       w:"Multiply the number of "+sk[0]+" by how many are in each: "+multSteps(n,k)+"."},
+      {q:"How many "+sk[1]+" are left?",a:total-used,
+       w:"Start with all "+fmt(total)+" "+sk[1]+" and take away the "+used+" that were used: "+fmt(total)+" - "+used+" = "+fmt(total-used)+"."}]};
+},
+// 2. multiply, then subtract (change from a payment)
+function(){
+  var sk=pick([["puzzles"],["board games"],["model cars"],["art kits"],["soccer balls"],["chapter books"]]);
+  var n=rnd(3,8),p=rnd(6,15),cost=n*p;
+  var pay=Math.ceil((cost+1)/20)*20; if(pay<=cost)pay+=20;
+  var nm=pick(NAMES);
+  return{type:"change",params:{n:n,p:p,pay:pay},
+    story:nm+" buys "+n+" "+sk[0]+" that cost "+money(p)+" each. "+nm+" pays with "+money(pay)+".",
+    parts:[
+      {q:"How much do the "+sk[0]+" cost in all?",a:cost,
+       w:"Multiply how many by the price of each: "+multSteps(n,p)+"."},
+      {q:"How much change does "+nm+" get back?",a:pay-cost,
+       w:"Subtract the cost from the payment: "+money(pay)+" - "+money(cost)+" = "+money(pay-cost)+"."}]};
+},
+// 3. multiply, then subtract (how many more are needed)
+function(){
+  var sk=pick([["rows of chairs","chairs in each row","people are coming to the school concert","chairs"],["rows of desks","desks in each row","students are coming to the science fair","desks"],["rows of seats","seats in each row","fans are coming to the game","seats"]]);
+  var r=rnd(4,9),c=rnd(15,45),have=r*c,need=rnd(8,60),target=have+need;
+  return{type:"needed",params:{r:r,c:c,t:target},
+    story:"The hall has "+r+" "+sk[0]+" with "+c+" "+sk[1]+". "+target+" "+sk[2]+".",
+    parts:[
+      {q:"How many "+sk[3]+" are there in all?",a:have,
+       w:"Multiply the rows by how many are in each row: "+multSteps(r,c)+"."},
+      {q:"How many MORE "+sk[3]+" are still needed?",a:target-have,
+       w:"There are "+fmt(have)+" "+sk[3]+" but "+fmt(target)+" are needed: "+fmt(target)+" - "+fmt(have)+" = "+fmt(target-have)+"."}]};
+},
+// 4. multiply, then add (total journey)
+function(){
+  var d=rnd(25,95),w=rnd(3,7),e=rnd(12,80);
+  var dst=pick(["Grandma's house","the lake cabin","the science museum","the state fair","the beach"]);
+  var nm=pick(NAMES);
+  return{type:"mult-add",params:{d:d,w:w,e:e},
+    story:nm+"'s family drives "+d+" miles each day for "+w+" days. After that, they still have "+e+" miles to go before they reach "+dst+".",
+    parts:[
+      {q:"How many miles have they driven after "+w+" days?",a:d*w,
+       w:"Multiply the miles each day by the number of days: "+multSteps(d,w)+"."},
+      {q:"How many miles is the whole trip?",a:d*w+e,
+       w:"Add the miles still left to the miles already driven: "+fmt(d*w)+" + "+e+" = "+fmt(d*w+e)+"."}]};
+},
+// 5. multiply, then add (bags plus loose extras)
+function(){
+  var sk=pick([["bags","bag","marbles","loose marbles"],["boxes","box","pencils","loose pencils"],["packs","pack","stickers","loose stickers"],["baskets","basket","pinecones","single pinecones"]]);
+  var n=rnd(3,9),m=rnd(14,60),x=rnd(5,30);
+  var nm=pick(NAMES);
+  return{type:"mult-add2",params:{n:n,m:m,x:x},
+    story:nm+" has "+n+" "+sk[0]+" with "+m+" "+sk[2]+" in each "+sk[1]+", plus "+x+" "+sk[3]+" on the table.",
+    parts:[
+      {q:"How many "+sk[2]+" are in the "+sk[0]+"?",a:n*m,
+       w:"Multiply the number of "+sk[0]+" by how many are in each: "+multSteps(n,m)+"."},
+      {q:"How many "+sk[2]+" does "+nm+" have in all?",a:n*m+x,
+       w:"Add the "+sk[3]+" to the ones in the "+sk[0]+": "+fmt(n*m)+" + "+x+" = "+fmt(n*m+x)+"."}]};
+},
+// 6. multiply two ways, then add (two kinds of items)
+function(){
+  var sk=pick([["notebooks","packs of pens"],["boxes of crayons","coloring books"],["snack bars","juice boxes"],["greeting cards","rolls of gift wrap"]]);
+  var n1=rnd(3,8),p1=rnd(4,14),n2=rnd(2,7),p2=rnd(3,12);
+  var nm=pick(NAMES);
+  return{type:"two-cost",params:{n1:n1,p1:p1,n2:n2,p2:p2},
+    story:nm+" buys "+n1+" "+sk[0]+" for "+money(p1)+" each and "+n2+" "+sk[1]+" for "+money(p2)+" each.",
+    parts:[
+      {q:"How much do the "+sk[0]+" cost?",a:n1*p1,
+       w:"Multiply how many "+sk[0]+" by the price of each: "+multSteps(n1,p1)+"."},
+      {q:"How much does "+nm+" spend in all?",a:n1*p1+n2*p2,
+       w:"First the "+sk[1]+": "+multSteps(n2,p2)+". Then add both costs: "+money(n1*p1)+" + "+money(n2*p2)+" = "+money(n1*p1+n2*p2)+"."}]};
+},
+// 7. times as many, then combine
+function(){
+  var sk=pick([["baseball cards"],["seashells"],["toy cars"],["comic books"],["bottle caps"]]);
+  var pr=twoNames(),x=rnd(12,60),t=rnd(3,6);
+  return{type:"times-together",params:{x:x,t:t},
+    story:pr[0]+" has "+x+" "+sk[0]+". "+pr[1]+" has "+t+" times as many "+sk[0]+" as "+pr[0]+".",
+    parts:[
+      {q:"How many "+sk[0]+" does "+pr[1]+" have?",a:t*x,
+       w:"'"+t+" times as many' means multiply: "+multSteps(t,x)+"."},
+      {q:"How many "+sk[0]+" do they have together?",a:t*x+x,
+       w:"Add both collections: "+fmt(t*x)+" + "+x+" = "+fmt(t*x+x)+"."}]};
+},
+// 8. times as much, then compare (how much more)
+function(){
+  var sk=pick([["hardcover book","paperback book"],["large pizza","small pizza"],["adult ticket","child ticket"],["jumbo puzzle","mini puzzle"]]);
+  var b=rnd(8,25),t=rnd(3,6);
+  return{type:"times-more",params:{b:b,t:t},
+    story:"The "+sk[0]+" costs "+t+" times as much as the "+sk[1]+". The "+sk[1]+" costs "+money(b)+".",
+    parts:[
+      {q:"How much does the "+sk[0]+" cost?",a:t*b,
+       w:"'"+t+" times as much' means multiply: "+multSteps(t,b)+"."},
+      {q:"How much MORE does the "+sk[0]+" cost than the "+sk[1]+"?",a:t*b-b,
+       w:"Subtract the cheaper price from the bigger one: "+money(t*b)+" - "+money(b)+" = "+money(t*b-b)+"."}]};
+},
+// 9. multiply, then subtract (savings goal)
+function(){
+  var goal=pick(["a telescope","a new bike","a robot kit","a keyboard","a skateboard"]);
+  var s=rnd(11,30),w=rnd(4,8),saved=s*w,g=saved+rnd(6,40);
+  var nm=pick(NAMES);
+  return{type:"goal",params:{s:s,w:w,g:g},
+    story:nm+" saves "+money(s)+" every week for "+w+" weeks. "+nm+" wants to buy "+goal+" that costs "+money(g)+".",
+    parts:[
+      {q:"How much has "+nm+" saved after "+w+" weeks?",a:saved,
+       w:"Multiply the savings each week by the number of weeks: "+multSteps(s,w)+"."},
+      {q:"How much MORE does "+nm+" still need to save?",a:g-saved,
+       w:"Subtract the savings from the cost: "+money(g)+" - "+money(saved)+" = "+money(g-saved)+"."}]};
+},
+// 10. multiply, then subtract (pages left)
+function(){
+  var p=rnd(15,45),d=rnd(4,7),read=p*d,left=rnd(15,90),B=read+left;
+  var nm=pick(NAMES);
+  return{type:"reading",params:{p:p,d:d,B:B},
+    story:nm+" reads "+p+" pages every day for "+d+" days. The book has "+B+" pages in all.",
+    parts:[
+      {q:"How many pages has "+nm+" read in all?",a:read,
+       w:"Multiply the pages each day by the number of days: "+multSteps(p,d)+"."},
+      {q:"How many pages are left to read?",a:B-read,
+       w:"Subtract the pages read from the whole book: "+B+" - "+fmt(read)+" = "+(B-read)+"."}]};
+},
+// 11. multiply twice (teams, players, then gear)
+function(){
+  var sk=pick([["soccer","teams","players on each team","pairs of socks"],["basketball","teams","players on each team","water bottles"],["baseball","teams","players on each team","caps"]]);
+  var t=rnd(4,8),p=rnd(11,25),per=2;
+  var players=t*p;
+  return{type:"double-mult",params:{t:t,p:p,per:per},
+    story:"A "+sk[0]+" league has "+t+" "+sk[1]+" with "+p+" "+sk[2]+". Every player gets "+per+" new "+sk[3]+".",
+    parts:[
+      {q:"How many players are in the league?",a:players,
+       w:"Multiply the number of "+sk[1]+" by the players on each: "+multSteps(t,p)+"."},
+      {q:"How many "+sk[3]+" does the league need in all?",a:players*per,
+       w:"Each of the "+fmt(players)+" players gets "+per+": "+fmt(players)+" × "+per+" = "+fmt(players*per)+"."}]};
+},
+// 12. multiply, then divide back (equal shares)
+function(){
+  var sk=pick([["bags","bag","pretzels","families"],["boxes","box","cookies","classrooms"],["baskets","basket","strawberries","friends"],["trays","tray","muffins","teams"]]);
+  var f=rnd(3,6),q=rnd(4,10),k=f*q,n=rnd(3,8),total=n*k;
+  return{type:"share-back",params:{n:n,k:k,f:f},
+    story:"The snack shack fills "+n+" "+sk[0]+" with "+k+" "+sk[2]+" in each "+sk[1]+". Then ALL the "+sk[2]+" are shared equally among "+f+" "+sk[3]+".",
+    parts:[
+      {q:"How many "+sk[2]+" are there in all?",a:total,
+       w:"Multiply the number of "+sk[0]+" by how many are in each: "+multSteps(n,k)+"."},
+      {q:"How many "+sk[2]+" does each of the "+f+" "+sk[3]+" get?",a:total/f,
+       w:"Split "+fmt(total)+" into "+f+" equal groups. Division undoes multiplication: "+f+" × "+(total/f)+" = "+fmt(total)+", so each group gets "+(total/f)+"."}]};
+},
+// 13. stretch: 3-digit by 1-digit, then subtract
+function(){
+  var sk=pick([["bottles of juice","ships","stores"],["boxes of cereal","sends","markets"],["loaves of bread","delivers","bakeries"]]);
+  var b=rnd(105,320),h=rnd(3,6),made=b*h,u=rnd(50,made-60);
+  return{type:"stretch-sub",params:{b:b,h:h,u:u},
+    story:"A factory makes "+b+" "+sk[0]+" every hour for "+h+" hours. Then it "+sk[1]+" "+fmt(u)+" "+sk[0]+" to "+sk[2]+".",
+    parts:[
+      {q:"How many "+sk[0]+" does the factory make?",a:made,
+       w:"Multiply by breaking the big number apart: "+multSteps(b,h)+"."},
+      {q:"How many "+sk[0]+" are left at the factory?",a:made-u,
+       w:"Subtract what was sent away: "+fmt(made)+" - "+u+" = "+fmt(made-u)+"."}]};
+},
+// 14. stretch: 3-digit by 1-digit, then add
+function(){
+  var m=rnd(210,480),h=rnd(3,5),e=rnd(35,150);
+  var nm=pick(NAMES);
+  return{type:"stretch-add",params:{m:m,h:h,e:e},
+    story:"An airplane flies "+m+" miles every hour. It flies for "+h+" hours, and then it still has "+e+" more miles to go before it lands.",
+    parts:[
+      {q:"How many miles has the airplane flown after "+h+" hours?",a:m*h,
+       w:"Multiply by breaking the big number apart: "+multSteps(m,h)+"."},
+      {q:"How many miles is the whole flight?",a:m*h+e,
+       w:"Add the miles still left: "+fmt(m*h)+" + "+e+" = "+fmt(m*h+e)+"."}]};
+}
+];
+
+var SET_SIZE=6;
+function generateSet(){
+  var idx=[],i;
+  var base=[0,1,2,3,4,5,6,7,8,9,10,11,12,13];
+  for(i=base.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=base[i];base[i]=base[j];base[j]=tmp;}
+  idx=base.slice(0,SET_SIZE);
+  var out=[];
+  for(i=0;i<idx.length;i++){out.push(TEMPLATES[idx[i]]());}
+  return out;
+}
+//GEN-END
+
+var LS='suvir-mult-wp-gym-v1';
+var state=null;
+function freshState(){return{setNum:1,allCorrect:0,allChecked:0,set:null,work:{}};}
+function load(){
+  try{var s=localStorage.getItem(LS);if(s){state=JSON.parse(s);}}catch(e){}
+  if(!state||typeof state!=="object"||!state.set){state=freshState();}
+  if(!state.work)state.work={};
+}
+function save(){try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){}}
+
+var root=document.getElementById("root");
+
+function parseAnswer(v){
+  var s=String(v).trim().replace(/[$,\s]/g,"");
+  if(!/^-?\d+$/.test(s))return null;
+  return parseInt(s,10);
+}
+
+function renderScore(){
+  document.getElementById("setNum").textContent=state.setNum;
+  var total=state.set.length*2,correct=0,pi,pj,w;
+  for(pi=0;pi<state.set.length;pi++){for(pj=0;pj<2;pj++){
+    w=state.work[pi+":"+pj];
+    if(w&&w.checked&&w.correct)correct++;
+  }}
+  document.getElementById("setScore").textContent=correct+" / "+total;
+  document.getElementById("allScore").textContent=state.allCorrect;
+  var champ=document.getElementById("champion");
+  champ.style.display=(correct===total&&total>0)?"block":"none";
+}
+
+function renderSet(){
+  root.innerHTML="";
+  state.set.forEach(function(prob,pi){
+    var div=document.createElement("div");
+    div.className="problem";
+    div.dataset.pi=pi;
+    var html='<div class="qline"><span class="qnum">'+(pi+1)+'</span>'+prob.story+'</div>';
+    prob.parts.forEach(function(part,pj){
+      html+='<div class="part" data-pj="'+pj+'">'
+        +'<div class="partq"><b>Part '+(pj+1)+':</b> '+part.q+'</div>'
+        +'<input type="text" inputmode="numeric" autocomplete="off" aria-label="Part '+(pj+1)+' answer" placeholder="Type your answer">'
+        +'<button type="button" class="checkbtn">Check</button>'
+        +'<p class="feedback" role="status" aria-live="polite" hidden></p>'
+        +'</div>';
+    });
+    html+='<button type="button" class="ghost solbtn" hidden>💡 Show how it was worked out</button>';
+    html+='<div class="solution" hidden><h4>How it was worked out</h4>'
+      +'<p><b>Part 1:</b> '+prob.parts[0].w+'</p><p class="step">'+prob.parts[0].a+'</p>'
+      +'<p><b>Part 2:</b> '+prob.parts[1].w+'</p><p class="step">'+prob.parts[1].a+'</p></div>';
+    div.innerHTML=html;
+    root.appendChild(div);
+  });
+  // re-apply saved work
+  state.set.forEach(function(prob,pi){
+    prob.parts.forEach(function(part,pj){
+      var key=pi+":"+pj,w=state.work[key];
+      if(!w)return;
+      var partEl=root.querySelector('.problem[data-pi="'+pi+'"] .part[data-pj="'+pj+'"]');
+      if(!partEl)return;
+      partEl.querySelector("input").value=w.value||"";
+      if(w.checked){applyCheck(pi,pj,w.correct,false);}
+    });
+    updateSolGate(pi);
+  });
+  renderScore();
+}
+
+function applyCheck(pi,pj,correct,countIt){
+  var probEl=root.querySelector('.problem[data-pi="'+pi+'"]');
+  var partEl=probEl.querySelector('.part[data-pj="'+pj+'"]');
+  var fb=partEl.querySelector(".feedback");
+  var ans=state.set[pi].parts[pj].a;
+  partEl.classList.remove("correct","wrong");
+  partEl.classList.add(correct?"correct":"wrong");
+  fb.hidden=false;
+  fb.textContent=correct?"✓ Correct!":"✗ Not quite. Correct answer: "+fmt(ans)+". Now see how it was worked out below.";
+  if(countIt){
+    state.work[pi+":"+pj]={value:partEl.querySelector("input").value,checked:true,correct:correct};
+    state.allChecked++;
+    if(correct)state.allCorrect++;
+    save();
+  }
+  updateSolGate(pi);
+  renderScore();
+}
+
+function updateSolGate(pi){
+  var probEl=root.querySelector('.problem[data-pi="'+pi+'"]');
+  if(!probEl)return;
+  var anyChecked=!!((state.work[pi+":0"]&&state.work[pi+":0"].checked)||(state.work[pi+":1"]&&state.work[pi+":1"].checked));
+  probEl.querySelector(".solbtn").hidden=!anyChecked;
+}
+
+root.addEventListener("click",function(ev){
+  var btn=ev.target.closest("button");
+  if(!btn)return;
+  var probEl=ev.target.closest(".problem");
+  if(!probEl)return;
+  var pi=parseInt(probEl.dataset.pi,10);
+  if(btn.classList.contains("checkbtn")){
+    var partEl=ev.target.closest(".part");
+    var pj=parseInt(partEl.dataset.pj,10);
+    var fb=partEl.querySelector(".feedback");
+    var val=parseAnswer(partEl.querySelector("input").value);
+    if(val===null){
+      partEl.classList.remove("correct","wrong");
+      fb.hidden=false;
+      fb.textContent="Type your answer first.";
+      return;
+    }
+    applyCheck(pi,pj,val===state.set[pi].parts[pj].a,true);
+  }else if(btn.classList.contains("solbtn")){
+    var sol=probEl.querySelector(".solution");
+    sol.hidden=!sol.hidden;
+    btn.textContent=sol.hidden?"💡 Show how it was worked out":"🙈 Hide the solution";
+  }
+});
+
+root.addEventListener("keydown",function(ev){
+  if(ev.key==="Enter"&&ev.target.matches(".part input")){
+    var btn=ev.target.closest(".part").querySelector(".checkbtn");
+    if(btn)btn.click();
+  }
+});
+
+document.getElementById("moreBtn").addEventListener("click",function(){
+  state.setNum++;
+  state.set=generateSet();
+  state.work={};
+  save();
+  renderSet();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+load();
+if(!state.set){state.set=generateSet();save();}
+renderSet();
+</script>
+</body></html>

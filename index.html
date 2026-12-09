@@ -42,6 +42,13 @@ footer{text-align:center;color:#bfe3ff;font-size:.85rem;padding:10px 0 26px;}
   <span class="tag green">PRINTABLE TESTS</span><span class="status" id="noeticStatus"></span></div></div>
 </a>
 
+<a class="tile" href="noetic/mult-word-problems.html">
+  <div class="row"><div class="emoji">✖️</div>
+  <div><h2>Two-Part Multiplication Word Problems</h2>
+  <p>Endless practice. Every story has two parts - solve Part 1, then use it in Part 2. Check each answer, then see how it was worked out. New problems every time.</p>
+  <span class="tag green">ENDLESS PRACTICE</span><span class="status" id="multStatus"></span></div></div>
+</a>
+
 <a class="tile" href="extra-practice.html">
   <div class="row"><div class="emoji">⚡</div>
   <div><h2>Extra Math Practice</h2>
@@ -66,6 +73,8 @@ try{
   var g=JSON.parse(localStorage.getItem('suvir-word-gym-v1')||'null');
   if(g&&g.answers){var ga=Object.keys(g.answers).filter(function(k){return String(g.answers[k]).trim()!=='';}).length;
     if(ga>0)document.getElementById('gymStatus').textContent=ga+' of 20 answered';}
+  var m=JSON.parse(localStorage.getItem('suvir-mult-wp-gym-v1')||'null');
+  if(m&&m.allCorrect>0)document.getElementById('multStatus').textContent=m.allCorrect+' parts correct all-time - set '+m.setNum;
 }catch(e){}
 </script>
 </body></html>
