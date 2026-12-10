@@ -57,7 +57,7 @@ footer{text-align:center;color:#bfe3ff;font-size:.85rem;padding:10px 0 26px;}
 <div id="scoreBar">
   <span class="stat">Set <b id="setNum">1</b></span>
   <span class="stat">This set: <b id="setScore">0 / 12</b> parts correct</span>
-  <span class="stat">All time: <b id="allScore">0</b> parts correct</span>
+  <span class="stat">All time: <b id="allScore">0</b> <span id="allScoreWord">parts</span> correct</span>
 </div>
 <div id="root"></div>
 <p id="champion">🏆 Whole set correct - multiplication master!</p>
@@ -307,6 +307,7 @@ function renderScore(){
   }}
   document.getElementById("setScore").textContent=correct+" / "+total;
   document.getElementById("allScore").textContent=state.allCorrect;
+  document.getElementById("allScoreWord").textContent=(state.allCorrect===1)?"part":"parts";
   var champ=document.getElementById("champion");
   champ.style.display=(correct===total&&total>0)?"block":"none";
 }
